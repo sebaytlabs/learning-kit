@@ -17,6 +17,7 @@ Your data, all in ~/.learning-kit/multipass/:
   practice-log.csv  the same log, for a spreadsheet (rewritten on every save)
   notes/          a Markdown file per text, with what you typed during each pass
 """
+import re
 import csv
 import datetime as dt
 
@@ -278,3 +279,36 @@ def hm(minutes):
 if __name__ == "__main__":
     import learning_kit
     learning_kit.main("multipass")
+
+
+# ---- the starting reading test: speed counts only with understanding
+def split_sentences(paragraph):
+    """A paragraph as its sentences, so a clicked sentence can be checked."""
+    return [s for s in re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(?=[A-Z0-9\"“‘(])", paragraph.strip()) if s]
+
+
+def test_paragraphs(b):
+    return [p for p in b["paragraphs"] if not p.startswith("## ")]
+
+
+def find_target(b, k):
+    """(paragraph index, sentence index) of find-the-sentence item k."""
+    f = b["find"][k]
+    sents = split_sentences(test_paragraphs(b)[f["paragraph"] - 1])
+    hits = [i for i, s in enumerate(sents) if s.startswith(f["starts"])]
+    assert len(hits) == 1, (k, hits)
+    return f["paragraph"] - 1, hits[0]
+
+
+def test_result(b, seconds, marks, explained, find_secs):
+    """marks: True/False per question, in order. The speed is saved only at pass_percent or better."""
+    by = {}
+    for q, ok in zip(b["questions"], marks):
+        got, of = by.get(q["type"], (0, 0))
+        by[q["type"]] = (got + bool(ok), of + 1)
+    right = sum(bool(x) for x in marks)
+    percent = 100 * right / len(b["questions"])
+    return {"seconds": round(seconds), "words": b["words"], "wpm": round(b["words"] / (seconds / 60)),
+            "right": right, "of": len(b["questions"]), "by_type": by, "explained": explained,
+            "find_avg": round(sum(find_secs) / len(find_secs), 1) if find_secs else None,
+            "passed": percent >= b["pass_percent"]}

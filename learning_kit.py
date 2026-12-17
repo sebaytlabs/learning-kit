@@ -60,7 +60,8 @@ class Home(Page):
 
 # ------------------------------------------------------------------ Multi-Pass
 class MultiPassPage(Page):
-    HELP = ("Multi-Pass Reading\n\n1. Set your normal reading speed once (the workbook's Unit 0 measures it).\n"
+    HELP = ("Multi-Pass Reading\n\n1. Set your normal reading speed once with the reading test. It saves the speed "
+            "only if you understood what you read.\n"
             "2. Add what you plan to read to the queue, then press Start next to it.\n"
             "3. Give its length and pick a depth. The budget is your normal time ÷ 2 (Mastery), ÷ 3 (Working) or "
             "÷ 6 (Gist), split between the passes.\n"
@@ -124,7 +125,7 @@ class MultiPassPage(Page):
         r = self.row(pady=(4, 8))
         wpm = self.profile.get("wpm")
         tk.Label(r, text=f"Your normal reading speed: {wpm} words a minute" if wpm else
-                 "Set your normal reading speed first (the workbook's Unit 0 measures it).",
+                 "Set your normal reading speed first: the reading test measures it.",
                  bg=BG, fg=FG if wpm else BAD, font=(FONT, 11)).pack(side="left")
         self.button(r, "Change" if wpm else "Set it", self.set_speed, primary=not wpm).pack(side="left", padx=8)
         if self.queue:
@@ -161,15 +162,292 @@ class MultiPassPage(Page):
         self.button(bottom, "Notes", lambda: (multipass.NOTES.mkdir(parents=True, exist_ok=True),
                                               open_path(multipass.NOTES)), primary=False).pack(side="left", padx=8)
 
-    def set_speed(self):
+    # ---- reading speed: the reading test, where the speed counts only with understanding
+    def set_speed(self, then=None):
+        """then: a title to plan once the speed is set (you pressed Start before setting it)."""
+        if then is not None:
+            self.then = then
+        elif not getattr(self, "testing", False):
+            self.then = None
+        self.testing = False
+        self.stop_timer()
+        self.clear()
+        b = self.m.get("baseline")
+        self.title("Your normal reading speed",
+                   "Every budget is worked out from it, so it has to be a speed at which you understand what you read.")
+        last = self.profile.get("test")
+        if last:
+            self.text(f"Your last test ({last['date']}): {last['wpm']} words a minute, {last['right']} of {last['of']} "
+                      f"questions right" + ("." if last["passed"] else ", so the speed was not saved."), 11, DIM)
+        if b:
+            self.text(f"The reading test takes about 15 minutes. You read a {b['words']}-word article the way you "
+                      f"normally read, with a timer running. Then, without looking back, you answer "
+                      f"{len(b['questions'])} questions about it, explain it aloud for {b['explain_minutes']} minutes, "
+                      f"and find three sentences in it. Your speed is saved only if at least {b['pass_percent']} "
+                      f"percent of your answers are right.", 11, pady=(4, 4))
+            if last:
+                self.text("Taking it again will score higher than it should: you've already seen this article and its "
+                          "questions.", 10, BAD)
+        r = self.row(pady=12)
+        self.button(r, "Back", lambda: (setattr(self, "then", None), self.home()), primary=False).pack(side="left")
+        if b:
+            self.button(r, "Take the reading test", self.test_intro, primary=not last).pack(side="right")
+        self.button(r, "Type a speed in", self.type_speed, primary=False).pack(side="right", padx=8)
+
+    def type_speed(self):
         v = tk.simpledialog.askinteger(
-            "Your reading speed", "Your normal reading speed, in words a minute.\n\nThe workbook's Unit 0 measures "
-            "it: words in the article ÷ minutes it took.", parent=self, minvalue=50, maxvalue=1500,
-            initialvalue=self.profile.get("wpm", 250))
+            "Your reading speed", "Your normal reading speed, in words a minute: a speed at which you understand "
+            "what you read.", parent=self, minvalue=50, maxvalue=1500, initialvalue=self.profile.get("wpm", 250))
         if v:
             self.profile["wpm"] = v
             save_json(multipass.PROFILE, self.profile)
+            self.after_speed()
+
+    def after_speed(self):
+        title, self.then = getattr(self, "then", None), None
+        if title:
+            self.plan(title)
+        else:
             self.home()
+
+    def bottom_row(self):
+        r = tk.Frame(self.body, bg=BG)
+        r.pack(side="bottom", fill="x", pady=(10, 0))
+        return r
+
+    def article_box(self, on_click=None):
+        """The test article, read-only. With on_click, each sentence is clickable: on_click(paragraph, sentence)."""
+        b = self.m["baseline"]
+        frame = tk.Frame(self.body, bg=BG)
+        frame.pack(fill="both", expand=True)
+        box = tk.Text(frame, font=(FONT, 12), wrap="word", relief="solid", bd=1, padx=16, pady=10, spacing1=2,
+                      spacing2=3, spacing3=10, cursor="hand2" if on_click else "arrow")
+        bar = tk.Scrollbar(frame, command=box.yview)
+        box.config(yscrollcommand=bar.set)
+        bar.pack(side="right", fill="y")
+        box.pack(side="left", fill="both", expand=True)
+        box.tag_configure("title", font=(FONT, 15, "bold"))
+        box.tag_configure("h", font=(FONT, 13, "bold"))
+        box.insert("end", b["title"] + "\n", "title")
+        k = 0
+        for para in b["paragraphs"]:
+            if para.startswith("## "):
+                box.insert("end", para[3:] + "\n", "h")
+                continue
+            for i, sent in enumerate(multipass.split_sentences(para)):
+                tag = f"s{k}_{i}"
+                box.insert("end", sent + " ", (tag,))
+                if on_click:
+                    box.tag_bind(tag, "<Button-1>", lambda e, p=k, j=i: on_click(p, j))
+                    box.tag_bind(tag, "<Enter>", lambda e, t=tag: box.tag_configure(t, background="#e3e8fb"))
+                    box.tag_bind(tag, "<Leave>", lambda e, t=tag: box.tag_configure(t, background=""))
+            box.insert("end", "\n")
+            k += 1
+        box.config(state="disabled")
+        self.article = box
+        return box
+
+    def test_intro(self):
+        self.testing = True  # Back and Stop return to the speed page, keeping what you pressed Start on
+        self.stop_timer()
+        self.clear()
+        b = self.m["baseline"]
+        self.title("Reading test", f"\"{b['title']}\", {b['words']} words.")
+        self.steps(["Press Start. A timer runs while you read. No clock is shown, so nothing hurries you.",
+                    "Read the whole article the way you normally read. Don't speed up or slow down for the test.",
+                    "Press Done the moment you finish. The article closes.",
+                    f"Answer {len(b['questions'])} questions from memory, then mark each one against the answer key.",
+                    f"Explain the article aloud for {b['explain_minutes']} minutes, then find three sentences in it."])
+        r = self.row(pady=12)
+        self.button(r, "Back", self.set_speed, primary=False).pack(side="left")
+        self.button(r, "Start reading", self.test_read).pack(side="right")
+
+    def test_read(self):
+        self.clear()
+        r = self.bottom_row()
+        self.button(r, "Stop the test", self.set_speed, primary=False).pack(side="left")
+        self.done_b = self.button(r, "Done: I've finished reading", self.test_done_reading)
+        self.done_b.pack(side="right")
+        self.article_box()
+        self.t = {"read_start": time.monotonic()}
+        self.app.say("The timer is running. Read the way you normally read, then press Done.")
+
+    def test_done_reading(self):
+        self.t["seconds"] = time.monotonic() - self.t["read_start"]
+        self.test_questions()
+
+    def test_questions(self):
+        self.clear()
+        b = self.m["baseline"]
+        self.app.say(f"Reading time: {multipass.fmt(self.t['seconds'])}. Now answer from memory.")
+        self.title("Answer from memory",
+                   "Don't look anything up. A short answer is enough. Leave a box empty if you don't know: it counts "
+                   "as wrong.")
+        g = tk.Frame(self.body, bg=BG)
+        g.pack(fill="x")
+        self.answers = []
+        for k, q in enumerate(b["questions"]):
+            tk.Label(g, text=f"{k + 1}. {q['q']}", bg=BG, fg=FG, font=(FONT, 11), wraplength=440, justify="left",
+                     anchor="w").grid(row=k, column=0, sticky="w", pady=3)
+            v = tk.StringVar()
+            self.answers.append(v)
+            e = tk.Entry(g, textvariable=v, font=(FONT, 11), relief="solid", bd=1)
+            e.grid(row=k, column=1, sticky="ew", padx=(12, 0), ipady=3)
+            if k == 0:
+                e.focus_set()
+        g.columnconfigure(1, weight=1)
+        r = self.row(pady=12)
+        self.button(r, "Check my answers  →", lambda: self.test_mark(0)).pack(side="right")
+
+    def test_mark(self, k):
+        """Mark one answer against the key. An empty answer is wrong; every other one is yours to judge."""
+        b = self.m["baseline"]
+        if k == 0:
+            self.marks = [None] * len(b["questions"])
+        while k < len(b["questions"]) and not self.answers[k].get().strip():
+            self.marks[k] = False
+            k += 1
+        if k >= len(b["questions"]):
+            self.test_explain()
+            return
+        q = b["questions"][k]
+        self.clear()
+        self.text(f"Mark your answers  ·  {k + 1} of {len(b['questions'])}  ·  {q['type_name']} question", 11, DIM)
+        self.text(q["q"], 15, bold=True, pady=(4, 10))
+        c = self.card()
+        tk.Label(c, text="Your answer", bg=PANEL, fg=DIM, font=(FONT, 10, "bold"), anchor="w").pack(
+            fill="x", padx=16, pady=(10, 0))
+        tk.Label(c, text=self.answers[k].get().strip(), bg=PANEL, fg=FG, font=(FONT, 13), anchor="w", justify="left",
+                 wraplength=720).pack(fill="x", padx=16, pady=(0, 10))
+        c = self.card()
+        tk.Label(c, text="The answer key", bg=PANEL, fg=DIM, font=(FONT, 10, "bold"), anchor="w").pack(
+            fill="x", padx=16, pady=(10, 0))
+        tk.Label(c, text=q["answer"], bg=PANEL, fg=GOOD, font=(FONT, 13), anchor="w", justify="left",
+                 wraplength=720).pack(fill="x", padx=16, pady=(0, 10))
+        self.text("Right means your answer says the same thing in any words. Missing part of it, or wrong, is wrong.",
+                  10, DIM, pady=(6, 0))
+        r = self.row(pady=12)
+
+        def mark(ok):
+            self.marks[k] = ok
+            self.test_mark(k + 1)
+        self.button(r, "Wrong", lambda: mark(False), primary=False).pack(side="right")
+        self.button(r, "Right", lambda: mark(True)).pack(side="right", padx=8)
+
+    def test_explain(self):
+        self.clear()
+        b = self.m["baseline"]
+        mins = b["explain_minutes"]
+        self.title("Explain it aloud",
+                   f"Without looking at anything, explain the article out loud for {mins} minutes, as if to a friend: "
+                   f"what it's about, its main points, and why they matter.")
+        self.clock = tk.Label(self.body, text=multipass.fmt(mins * 60), bg=BG, fg=FG, font=(FONT, 34, "bold"))
+        self.clock.pack(anchor="w", pady=6)
+        r = self.row()
+        self.ex_go = self.button(r, f"Start the {mins} minutes", self.test_explain_go)
+        self.ex_go.pack(side="left")
+        self.ex_q = self.text("", 12, pady=(14, 4))
+        self.ex_row = self.row()
+
+    def test_explain_go(self):
+        b = self.m["baseline"]
+        self.ex_go.config(state="disabled")
+        self.ex_end = time.monotonic() + b["explain_minutes"] * 60
+        self.ex_beeped = False
+
+        def tick():
+            left = self.ex_end - time.monotonic()
+            self.clock.config(text=multipass.fmt(max(0, left)))
+            if left <= 0 and not self.ex_beeped:
+                self.bell()
+                self.ex_beeped = True
+                self.ex_stall.destroy()
+                self.ex_q.config(text=f"Did you keep talking for the full {b['explain_minutes']} minutes, without long "
+                                      f"stalls?")
+                self.button(self.ex_row, "Yes", lambda: self.test_explained(True)).pack(side="left")
+                self.button(self.ex_row, "No", lambda: self.test_explained(False), primary=False).pack(
+                    side="left", padx=8)
+            if left > 0:
+                self.job = self.after(250, tick)
+        self.app.say("Talk until it beeps.")
+        tick()
+        r = self.ex_row
+
+        def stalled():
+            self.stop_timer()
+            self.test_explained(False)
+        self.ex_stall = self.button(r, "I ran out before the time", stalled, primary=False)
+        self.ex_stall.pack(side="left")
+
+    def test_explained(self, ok):
+        self.stop_timer()
+        self.t["explained"] = ok
+        self.t["finds"] = []
+        self.test_find(0)
+
+    def test_find(self, k):
+        self.stop_timer()
+        self.clear()
+        b = self.m["baseline"]
+        self.text(f"Find the sentence  ·  {k + 1} of {len(b['find'])}", 11, DIM)
+        self.text(b["find"][k]["item"], 15, bold=True, pady=(2, 2))
+        self.find_info = self.text("Click the exact sentence that says it. The timer started when this appeared.",
+                                   10, DIM)
+        r = self.bottom_row()
+        self.button(r, "Stop the test", self.set_speed, primary=False).pack(side="left")
+        self.article_box(on_click=lambda p, i: self.test_click(k, p, i))
+        self.find_start = time.monotonic()
+        self.app.say("Find it and click it.")
+
+    def test_click(self, k, p, i):
+        b = self.m["baseline"]
+        if (p, i) != multipass.find_target(b, k):
+            self.find_info.config(text="Not that one. Keep looking; the timer is still running.", fg=BAD)
+            return
+        self.t["finds"].append(time.monotonic() - self.find_start)
+        if k + 1 < len(b["find"]):
+            self.test_find(k + 1)
+        else:
+            self.test_finish()
+
+    def test_finish(self):
+        b = self.m["baseline"]
+        res = multipass.test_result(b, self.t["seconds"], self.marks, self.t["explained"], self.t["finds"])
+        res["date"] = dt.date.today().isoformat()
+        self.profile["test"] = res
+        if res["passed"]:
+            self.profile["wpm"] = res["wpm"]
+        save_json(multipass.PROFILE, self.profile)
+        self.clear()
+        self.app.say("Your reading speed is saved." if res["passed"] else "Your reading speed was not saved.")
+        if res["passed"]:
+            self.title(f"Saved: {res['wpm']} words a minute",
+                       "That's your normal reading speed. Every budget is worked out from it.")
+        else:
+            self.title(f"Not saved: {res['right']} of {res['of']} right",
+                       f"At {res['wpm']} words a minute you understood less than {b['pass_percent']} percent, so it "
+                       f"isn't a speed you understand at, and your budgets would be too short.")
+        self.text(f"Reading time: {multipass.fmt(res['seconds'])} for {res['words']} words = {res['wpm']} words a minute",
+                  12)
+        names = {q["type"]: q["type_name"] for q in b["questions"]}
+        for t, (got, of) in res["by_type"].items():
+            self.text(f"{names[t]} questions: {got} of {of}", 11, pady=0)
+        self.text(f"Total: {res['right']} of {res['of']}", 12, bold=True, pady=(2, 6))
+        self.text(f"Explained it aloud for {b['explain_minutes']} minutes: {'yes' if res['explained'] else 'no'}", 11)
+        target = next(r["value"] for r in self.m["scorecard"] if r["key"] == "seconds")
+        self.text(f"Find the sentence: {res['find_avg']} seconds on average. That's your starting time for pulling "
+                  f"a passage; with anchors you aim for {target} seconds or less.", 11)
+        if not res["passed"]:
+            self.text("Type in a slower speed you're sure you understand at, or take the test again (it will score "
+                      "higher than it should, since you've seen the questions).", 11, BAD, pady=(8, 0))
+        r = self.row(pady=12)
+        self.testing = False
+        if res["passed"] and getattr(self, "then", None):
+            self.button(r, f"Plan '{self.then}'  →", self.after_speed).pack(side="left")
+        else:
+            self.button(r, "Back to Multi-Pass", lambda: (setattr(self, "then", None), self.home())).pack(side="left")
+        if not res["passed"]:
+            self.button(r, "Type a speed in", self.type_speed, primary=False).pack(side="left", padx=8)
 
     def enqueue(self):
         t = self.entry.get().strip()
@@ -196,9 +474,8 @@ class MultiPassPage(Page):
     # ---- plan: length, depth, aim -> budget and pass times
     def plan(self, title):
         if not self.profile.get("wpm"):
-            self.set_speed()
-            if not self.profile.get("wpm"):
-                return
+            self.set_speed(then=title)
+            return
         m = self.m
         self.clear()
         self.title(f"Plan: {title}", "Set the length and the depth. The budget is your normal reading time divided "
@@ -218,6 +495,9 @@ class MultiPassPage(Page):
         first = field(r, "Pages", v["pages"], 6)
         field(r, "× words a page", v["wpp"], 6)
         field(r, "or total words (an article)", v["words"], 8)
+        if m.get("words_per_page_how"):
+            self.text("Words a page: " + m["words_per_page_how"][0].lower() + m["words_per_page_how"][1:], 10, DIM,
+                      pady=(0, 4))
         r = self.row()
         tk.Label(r, text="Depth", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left", padx=(0, 6))
         for d in m["depths"]:
@@ -305,8 +585,6 @@ class MultiPassPage(Page):
         for s in p["how"]:
             tk.Label(left, text="•  " + s, bg=BG, fg=FG, font=(FONT, 12), anchor="w", justify="left",
                      wraplength=620).pack(fill="x", pady=1)
-        tk.Label(left, text=f"Taught in the workbook: {self.m['units'][str(p['unit'])]}", bg=BG, fg=DIM,
-                 font=(FONT, 10), anchor="w").pack(fill="x", pady=(4, 0))
         self.clock = tk.Label(top, bg=BG, fg=FG, font=(FONT, 30, "bold"))
         self.clock.pack(side="right", anchor="n", padx=10)
         self.text("Your notes for this pass (saved when you move on):", 10, DIM, pady=(8, 2))
@@ -400,6 +678,10 @@ class MultiPassPage(Page):
         self.pull_btn.pack(side="left", padx=6)
         self.pull_info = tk.Label(r, text="", bg=BG, fg=DIM, font=(FONT, 10))
         self.pull_info.pack(side="left")
+        if self.m.get("pull_steps"):
+            self.text("To time a pull: pick a point on your map and press Time a pull. Then " + "  ".join(
+                f"{n}. {s}" for n, s in enumerate(self.m["pull_steps"], 1)) + "  Press Found it once you're reading "
+                "the sentence. Do three.", 10, DIM, pady=(0, 4))
         if self.r["checkpoint"]:
             r = self.row()
             tk.Label(r, text="Checkpoint: main points of the independent summary your map caught", bg=BG, fg=FG,
@@ -791,7 +1073,7 @@ def tutorial(app):
         {"title": "Plan it", "page": "multipass",
          "target": lambda: (pg("multipass").start_btns or [(None, None)])[-1][1],
          "text": "Each reading starts with a plan. If the app doesn't know your normal reading speed yet, it asks "
-                 "once; the workbook's Unit 0 measures it.",
+                 "first: take the 15-minute reading test, or type a speed in. Then the plan opens.",
          "do": "click Start next to it.", "check": lambda _: alive(getattr(pg("multipass"), "go", None))},
         {"title": "Length and depth", "target": lambda: getattr(pg("multipass"), "preview", None),
          "text": "Give the pages, or the words for an article, and pick a depth. The budget is your normal reading "
@@ -812,7 +1094,7 @@ def tutorial(app):
          "check": lambda _: not in_reading()},
         {"title": "Quiz", "page": "quiz", "target": lambda: first(pg("quiz").start_btns),
          "text": "Multiple choice on a book, with the reason after every answer. At the end you can drill just the "
-                 "ones you missed. The Multi-Pass decks follow the workbook, one deck per unit.",
+                 "ones you missed. The Multi-Pass decks test the method, one deck per part of it.",
          "do": "click Start.", "check": lambda _: alive(getattr(pg("quiz"), "choices", None))},
         {"title": "Pick, check, read why", "target": lambda: pg("quiz").choices,
          "text": "The options are shuffled every time, so you can't learn the positions.",

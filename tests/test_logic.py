@@ -20,8 +20,18 @@ class MultiPassTest(unittest.TestCase):
     the way the workbook teaches it."""
 
     @classmethod
+
     def setUpClass(cls):
         cls.m = multipass.load_method()
+
+    def test_reading_test(self):
+        b = self.m["baseline"]
+        for k in range(len(b["find"])):
+            p, i = multipass.find_target(b, k)
+            self.assertTrue(multipass.split_sentences(multipass.test_paragraphs(b)[p])[i].startswith(b["find"][k]["starts"]))
+        r = multipass.test_result(b, 240, [True] * 8 + [False] * 2, True, [10, 12, 14])
+        self.assertEqual((r["wpm"], r["right"], r["passed"], r["find_avg"]), (round(b["words"] / 4), 8, True, 12))
+        self.assertFalse(multipass.test_result(b, 240, [True] * 7 + [False] * 3, True, [])["passed"])
 
     def test_method_loads_from_the_bundle(self):
         self.assertIsNotNone(self.m)

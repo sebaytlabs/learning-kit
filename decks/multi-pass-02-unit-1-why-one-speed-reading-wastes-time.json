@@ -65,7 +65,7 @@
     "3 Question"
    ],
    "answer": 0,
-   "why": "Pass 0 Aim, about 3% of a Working budget. Taught in Unit 2. Pass 0: Aim, depth and budget."
+   "why": "Pass 0 Aim, about 3% of a Working budget."
   },
   {
    "q": "Which pass has this job: learn what the book is and how it is built; decide to go on or stop?",
@@ -76,7 +76,7 @@
     "4 Hunt"
    ],
    "answer": 0,
-   "why": "Pass 1 Survey, about 8% of a Working budget. Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+   "why": "Pass 1 Survey, about 8% of a Working budget."
   },
   {
    "q": "Which pass has this job: page through everything once to map where things are?",
@@ -87,7 +87,7 @@
     "5 Read-through"
    ],
    "answer": 0,
-   "why": "Pass 2 Scan, about 10% of a Working budget. Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+   "why": "Pass 2 Scan, about 10% of a Working budget."
   },
   {
    "q": "Which pass has this job: pull out key terms; write the questions you want answered?",
@@ -98,7 +98,7 @@
     "6 Lock-in"
    ],
    "answer": 0,
-   "why": "Pass 3 Question, about 8% of a Working budget. Taught in Unit 4. Pass 3: Key terms and questions."
+   "why": "Pass 3 Question, about 8% of a Working budget."
   },
   {
    "q": "Which pass has this job: find and read closely only what answers your questions; note pages?",
@@ -109,7 +109,7 @@
     "0 Aim"
    ],
    "answer": 0,
-   "why": "Pass 4 Hunt, about 50% of a Working budget. Taught in Unit 5. Pass 4: The Hunt."
+   "why": "Pass 4 Hunt, about 50% of a Working budget."
   },
   {
    "q": "Which pass has this job: read the important parts start to finish?",
@@ -120,7 +120,7 @@
     "1 Survey"
    ],
    "answer": 0,
-   "why": "Pass 5 Read-through. Taught in Unit 8. Pass 5: The read-through, for Mastery only."
+   "why": "Pass 5 Read-through: Mastery only: read the important parts start to finish."
   },
   {
    "q": "Which pass has this job: book closed: map it, explain it aloud; then check, fix, and anchor pages?",
@@ -131,7 +131,7 @@
     "2 Scan"
    ],
    "answer": 0,
-   "why": "Pass 6 Lock-in, about 21% of a Working budget. Taught in Unit 6. Pass 6: Lock it in, right away."
+   "why": "Pass 6 Lock-in, about 21% of a Working budget."
   },
   {
    "q": "Which pass takes the biggest share of a Working budget?",

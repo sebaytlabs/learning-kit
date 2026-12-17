@@ -37,7 +37,7 @@
   {
    "q": "How fast should the read-through go?",
    "options": [
-    "Faster than your Unit 0 speed on hunted material, about normal on new material",
+    "Faster than your measured reading speed on hunted material, about normal on new material",
     "As fast as possible everywhere",
     "Slower than normal everywhere",
     "About 1,000 words a minute"
