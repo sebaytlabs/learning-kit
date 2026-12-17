@@ -1,0 +1,49 @@
+{
+ "title": "Multi-Pass · Unit 8. Pass 5: The read-through, for Mastery only",
+ "questions": [
+  {
+   "q": "When do you add the read-through?",
+   "options": [
+    "Mastery only",
+    "Every reading",
+    "Gist only",
+    "Only when you run out of questions"
+   ],
+   "answer": 0,
+   "why": "For an exam, a decision with real stakes, or a book you'll teach from."
+  },
+  {
+   "q": "What do you read in the read-through?",
+   "options": [
+    "Your starred chapters, start to finish",
+    "The whole book, every page",
+    "Only the index",
+    "The chapters you dashed"
+   ],
+   "answer": 0,
+   "why": "You already know the structure and your answers, so it goes faster than a cold read."
+  },
+  {
+   "q": "A passage won't make sense during the read-through. What do you do?",
+   "options": [
+    "Put a tick in the margin and come back after the pass",
+    "Reread it until it makes sense",
+    "Stop the reading",
+    "Skip the rest of the chapter"
+   ],
+   "answer": 0,
+   "why": "Read it through once without stopping for what you don't understand, then return (Adler & Van Doren 1972)."
+  },
+  {
+   "q": "How fast should the read-through go?",
+   "options": [
+    "Faster than your Unit 0 speed on hunted material, about normal on new material",
+    "As fast as possible everywhere",
+    "Slower than normal everywhere",
+    "About 1,000 words a minute"
+   ],
+   "answer": 0,
+   "why": "Much faster than that is skimming; comprehension drops sharply above about 600 words a minute (Carver 1985)."
+  }
+ ]
+}

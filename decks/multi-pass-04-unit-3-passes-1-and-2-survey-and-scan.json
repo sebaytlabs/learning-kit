@@ -1,0 +1,71 @@
+{
+ "title": "Multi-Pass · Unit 3. Passes 1 and 2: Survey and Scan",
+ "questions": [
+  {
+   "q": "How long is the survey of a book? Of an article?",
+   "options": [
+    "About 5 minutes; 30 to 60 seconds",
+    "About 30 minutes; 5 minutes",
+    "About 1 minute; 10 seconds",
+    "As long as it takes to read the introduction"
+   ],
+   "answer": 0,
+   "why": "The survey reads only what the author and publisher wrote to summarize: covers, contents, the opening and the ending (Adler & Van Doren 1972; Robinson 1946)."
+  },
+  {
+   "q": "In the survey, which parts of the text itself do you read?",
+   "options": [
+    "The first page of the introduction and the last two or three pages of the final chapter",
+    "The whole first chapter",
+    "One page chosen at random from each chapter",
+    "The index"
+   ],
+   "answer": 0,
+   "why": "Authors state their main point in both places."
+  },
+  {
+   "q": "What does the survey end with?",
+   "options": [
+    "A decision: go on, or stop because the text doesn't serve your aim",
+    "A branch map",
+    "Your questions",
+    "A timed reading of chapter 1"
+   ],
+   "answer": 0,
+   "why": "Dropping a book that won't help you after five minutes is a success."
+  },
+  {
+   "q": "How fast do you page through a 250-page book in the scan?",
+   "options": [
+    "About a page every second or two, about 6 minutes in all",
+    "A page every 10 seconds",
+    "As fast as you can turn the pages",
+    "One chapter a minute"
+   ],
+   "answer": 0,
+   "why": "You are not reading; you are mapping where things are."
+  },
+  {
+   "q": "What do you build during the scan?",
+   "options": [
+    "A book map on the contents page: stars, dashes and page numbers",
+    "A summary of every chapter",
+    "A list of unknown words",
+    "Nothing; the scan is for absorbing"
+   ],
+   "answer": 0,
+   "why": "This is the first layer of your page anchors: where things are, before what they say."
+  },
+  {
+   "q": "Does paging through a book absorb its content without reading?",
+   "options": [
+    "No; that claim is rejected",
+    "Yes, with a soft gaze",
+    "Yes, if you sleep on it",
+    "Only for familiar topics"
+   ],
+   "answer": 0,
+   "why": "Clear vision covers only a few words per glance (McConkie & Rayner 1975), and reviews of speed reading found no support for it (Rayner et al. 2016). The scan has a checkable job: mapping."
+  }
+ ]
+}

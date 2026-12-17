@@ -1,0 +1,159 @@
+{
+ "title": "Multi-Pass · The promise, and the evidence for each part of it",
+ "questions": [
+  {
+   "q": "Research verdict on this claim: \"Training your eyes lets you read thousands of words a minute with full understanding.\"",
+   "options": [
+    "Rejected",
+    "Supported",
+    "Partly supported",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Clear vision covers only about 15 characters per glance, and understanding falls sharply above about 600 words a minute (Rayner et al. 2016; McConkie & Rayner 1975; Carver 1985)."
+  },
+  {
+   "q": "Research verdict on this claim: \"Reading selectively (survey, scan, hunt) gets a text's main ideas in a fraction of the time.\"",
+   "options": [
+    "Partly supported",
+    "Supported",
+    "Rejected",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Under time pressure, skimming the whole text beat reading half of it on important ideas in one experiment; in another it did no better than reading part of every paragraph; it did not help with details or inferences (Duggan & Payne 2009). Skilled skimming is the one real gain speed courses deliver (Rayner et al. 2016)."
+  },
+  {
+   "q": "Research verdict on this claim: \"In half your normal time, selective reading can match a full reading on the main ideas.\"",
+   "options": [
+    "Partly supported",
+    "Supported",
+    "Rejected",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Half is the one ratio that has been tested: skimming the whole text in half the time beat reading half of it on important ideas in one experiment (Duggan & Payne 2009). Skimming without a target loses important and unimportant material alike (Masson 1982), which is why this system skims with an aim and questions."
+  },
+  {
+   "q": "Research verdict on this claim: \"In a third of your normal time (Working), you keep the main ideas and your answers.\"",
+   "options": [
+    "Untested",
+    "Supported",
+    "Partly supported",
+    "Rejected"
+   ],
+   "answer": 0,
+   "why": "No study has tested this ratio. Less time means less understanding (Rayner et al. 2016); the questions, recall and page anchors are meant to offset that. You measure it yourself in Unit 10 and at the Part 2 checkpoints."
+  },
+  {
+   "q": "Research verdict on this claim: \"A sixth of the time (Gist) rivals a full reading.\"",
+   "options": [
+    "Rejected",
+    "Supported",
+    "Partly supported",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Gist is for deciding and conversation, not for matching a full reading (Rayner et al. 2016; Duggan & Payne 2009)."
+  },
+  {
+   "q": "Research verdict on this claim: \"A 150 to 250 page book in under an hour.\"",
+   "options": [
+    "Not a research target",
+    "Supported",
+    "Partly supported",
+    "Rejected"
+   ],
+   "answer": 0,
+   "why": "At average speed, an hour is a Working reading of a book of about 150 pages, or a Gist reading of about 300. Your scores, not a target time, set your pace."
+  },
+  {
+   "q": "Research verdict on this claim: \"Writing questions before reading improves learning of what they ask.\"",
+   "options": [
+    "Supported",
+    "Partly supported",
+    "Rejected",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "A 2023 review pooling 97 comparisons found a moderate benefit (St. Hilaire et al. 2024)."
+  },
+  {
+   "q": "Research verdict on this claim: \"Recalling the material from memory right after reading makes it usable now.\"",
+   "options": [
+    "Supported, with a limit",
+    "Supported",
+    "Partly supported",
+    "Rejected"
+   ],
+   "answer": 0,
+   "why": "Testing beats restudy at delays under a day as well as longer (Rowland 2014; Adesope et al. 2017). But on a test five minutes later, rereading did as well or better (Roediger & Karpicke 2006); the immediate gain comes from finding and fixing your gaps, which recall exposes."
+  },
+  {
+   "q": "Research verdict on this claim: \"Explaining aloud prepares you to discuss it.\"",
+   "options": [
+    "Partly supported",
+    "Supported",
+    "Rejected",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Preparing to teach improved immediate understanding; actually explaining helped longer-term memory (Fiorella & Mayer 2014). Some replications are mixed."
+  },
+  {
+   "q": "Research verdict on this claim: \"You have to sleep on it, or wait, before you can use it.\"",
+   "options": [
+    "Rejected",
+    "Supported",
+    "Partly supported",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Sleep strengthens memories for later (Diekelmann & Born 2010), but nothing requires a wait before use. Waiting helps you keep it, not use it."
+  },
+  {
+   "q": "Research verdict on this claim: \"Page anchors let you pull an exact passage in seconds.\"",
+   "options": [
+    "Plausible, weakly supported",
+    "Supported",
+    "Partly supported",
+    "Rejected"
+   ],
+   "answer": 0,
+   "why": "People can remember where information is kept better than the information itself (Sparrow et al. 2011), but a related finding from the same study failed to replicate (Camerer et al. 2018). You will time it yourself."
+  },
+  {
+   "q": "Research verdict on this claim: \"You can tell how well you understood by how it feels.\"",
+   "options": [
+    "Rejected",
+    "Supported",
+    "Partly supported",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "Readers judge their own understanding poorly; judgments made after a short delay, from memory, are more accurate (Thiede et al. 2003). So this system scores you against the text, not your feelings."
+  },
+  {
+   "q": "Research verdict on this claim: \"Twenty hours of practice is enough to make the skill usable.\"",
+   "options": [
+    "A rule of thumb",
+    "Supported",
+    "Partly supported",
+    "Rejected"
+   ],
+   "answer": 0,
+   "why": "Twenty hours is Kaufman's working figure, not a research finding (Kaufman 2013). Gains are fastest early in practice (Newell & Rosenbloom 1981; Heathcote et al. 2000), and practice with fast feedback matters (Ericsson et al. 1993), though practice explains only part of the differences between people (Macnamara et al. 2014)."
+  },
+  {
+   "q": "Research verdict on this claim: \"Paging through a book with a soft gaze absorbs it; reading needs a \"right brain\"; methods should match your learning style.\"",
+   "options": [
+    "Rejected",
+    "Supported",
+    "Partly supported",
+    "Untested"
+   ],
+   "answer": 0,
+   "why": "No support in independent research (Rayner et al. 2016; McConkie & Rayner 1975; Nielsen et al. 2013; Pashler et al. 2008)."
+  }
+ ]
+}

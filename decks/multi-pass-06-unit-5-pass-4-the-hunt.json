@@ -1,0 +1,82 @@
+{
+ "title": "Multi-Pass · Unit 5. Pass 4: The Hunt",
+ "questions": [
+  {
+   "q": "In the answer hunt, what does the sweep look for?",
+   "options": [
+    "Only your key terms and related words: recognize, don't read",
+    "Every sentence, read quickly",
+    "The first sentence of each paragraph",
+    "Page numbers"
+   ],
+   "answer": 0,
+   "why": "You run your eyes quickly down the middle of each page."
+  },
+  {
+   "q": "When something relevant catches your eye, what do you read?",
+   "options": [
+    "The paragraph before, the paragraph itself and the one after, at normal speed",
+    "Only that sentence, as fast as possible",
+    "The whole chapter",
+    "Nothing; you mark it for later"
+   ],
+   "answer": 0,
+   "why": "Close reading happens here, but only in the places that matter."
+  },
+  {
+   "q": "How many pages in a row can a dip run?",
+   "options": [
+    "2 at most",
+    "5",
+    "A whole chapter",
+    "As many as it takes"
+   ],
+   "answer": 0,
+   "why": "Past two pages you have stopped hunting and started reading the whole book."
+  },
+  {
+   "q": "What is a page anchor?",
+   "options": [
+    "The page number plus where on the page: T for top, M for middle, B for bottom",
+    "The chapter number",
+    "A sticky note on the page",
+    "The first word of the chapter"
+   ],
+   "answer": 0,
+   "why": "For example, \"willpower runs out by evening, 42M\". Anchors let you pull a passage in seconds."
+  },
+  {
+   "q": "In a paragraph skim, how do you handle a middle paragraph?",
+   "options": [
+    "Read the first sentence, sweep the rest for important words, glance at the last sentence",
+    "Read it in full",
+    "Skip it",
+    "Read only its last word"
+   ],
+   "answer": 0,
+   "why": "Read short paragraphs, and the chapter's first and last paragraphs, in full."
+  },
+  {
+   "q": "How often did professional writers open a paragraph with a simple topic sentence?",
+   "options": [
+    "About 13 percent",
+    "About 90 percent",
+    "Always",
+    "About half the time"
+   ],
+   "answer": 0,
+   "why": "So check where each new author puts main points before relying on first sentences (Braddock 1974)."
+  },
+  {
+   "q": "What does the optional reset before the hunt involve?",
+   "options": [
+    "Two minutes away from the page",
+    "A night's sleep",
+    "Rereading your questions aloud ten times",
+    "A 20-minute nap"
+   ],
+   "answer": 0,
+   "why": "A short undemanding break helped problem solving (Sio & Ormerod 2009); nothing in the system waits for sleep."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "title": "Multi-Pass · Unit 10. Final test, then your first full book",
+ "questions": [
+  {
+   "q": "In a Gist plan, which pass gets the biggest share of the time?",
+   "options": [
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim and settle"
+   ],
+   "answer": 0,
+   "why": "4 Hunt: 35% of a Gist budget (normal time ÷ 6)."
+  },
+  {
+   "q": "In a Working plan, which pass gets the biggest share of the time?",
+   "options": [
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim and settle"
+   ],
+   "answer": 0,
+   "why": "4 Hunt: 50% of a Working budget (normal time ÷ 3)."
+  },
+  {
+   "q": "In a Mastery plan, which pass gets the biggest share of the time?",
+   "options": [
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim and settle",
+    "1 Survey"
+   ],
+   "answer": 0,
+   "why": "5 Read-through: 42% of a Mastery budget (normal time ÷ 2)."
+  },
+  {
+   "q": "A pass runs over its time. Where does the extra come from?",
+   "options": [
+    "From the hunt, never the lock-in",
+    "From the lock-in",
+    "From the survey",
+    "Add it to the budget"
+   ],
+   "answer": 0,
+   "why": "The lock-in is what makes the book usable the moment you close it."
+  },
+  {
+   "q": "Which depth is your first full book read at, and why?",
+   "options": [
+    "Mastery, because it is your first and half is the tested ratio",
+    "Gist, to finish fast",
+    "Working, because it is the default",
+    "Whatever fits an hour"
+   ],
+   "answer": 0,
+   "why": "Only half your normal time has been tested (Duggan & Payne 2009)."
+  }
+ ]
+}

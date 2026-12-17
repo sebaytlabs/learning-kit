@@ -2,55 +2,45 @@
 
 # Learning Kit
 
-**Read a non-fiction book, and still know what it said a month later.**
+**Read nonfiction in a third to a half of your usual time, use it the same day, and still know it a month later.**
 
-Five small tools in one window: a step-by-step routine for working through a book, flashcards, quizzes, a speed reader for light reading, and a typing trainer. Free, offline, no account. Runs on Windows, Mac and Linux.
+Five small tools in one window: Multi-Pass Reading, which takes a book or article through short timed passes and scores the result, plus flashcards, quizzes, a speed reader for light reading, and a typing trainer. Free, offline, no account. Runs on Windows, Mac and Linux.
 
-![Learning Kit: the tutorial ringing the Book Routine](docs/tutorial.gif)
+![Learning Kit: a Multi-Pass reading, pass 4 of 8, with its timer](docs/pass.png)
 
-*The first time you open it, a tutorial walks you through every tool, and you do one real thing at each step. ([Full video](docs/tutorial.mp4))*
+*One pass at a time: what it's for, how to do it, and a clock. The first time you open the app, a tutorial walks you through every tool, and you do one real thing at each step.*
 
 ---
 
 ## Why this exists
 
-Most of us have finished a good book and, two weeks later, couldn't say three things it taught us. The reading happened. The remembering didn't.
+Most people read every nonfiction book the same way: first word to last, at one speed, once. A 250-page book takes five or six hours, and two weeks later they couldn't say three things it taught them.
 
-We ran into this the hard way. We took a well-known weekend speed-reading course, used its methods on our own reading, and kept notes. Some parts clearly helped:
-- looking at how a book is built before reading it
-- writing questions first
-- coming back to the book after a night's sleep
-- explaining the book out loud afterwards
+We ran into this the hard way. We took a well-known weekend speed-reading course, used its methods on our own reading, and kept notes. Some parts clearly helped: looking at how a book is built before reading it, writing questions first, and explaining the book out loud afterwards. Its central promise, taking in whole pages at a glance, didn't hold up, and the research doesn't support it (Rayner et al. 2016).
 
-Other parts we couldn't get to work reliably. The course's central promise is taking in whole pages at a glance. When we went looking, the research doesn't support it (Rayner et al. 2016, below).
+So we did what the course didn't: **we checked every step against reading and memory research,** about 35 studies and reviews, and gave every claim a verdict: supported, partly supported, untested or rejected. What survived is the **Multi-Pass Reading System**. It has three working ideas:
 
-So we did what the course didn't: **we checked every step against reading and memory research.** That came to about 30 studies and reviews. We kept what holds up, made the shaky parts optional, and dropped what the evidence goes against. The result is a routine anyone can follow without taking a course. It takes about an hour of reading time per book, spread over a month.
-
-The core finding behind all of it is one of the best-replicated results in learning research:
-
-> **You remember what you pull back out of your head, spaced over days. You don't remember what you read again and again in one sitting.**
+> **Your eyes have a speed limit, so read less, not faster. Choose how deep you need a book before you start. Pull what you read back out of your head before you close the book.**
 
 Re-reading and highlighting *feel* productive, but they rate "low" for learning. Testing yourself and spreading study out are the only two of ten common study methods rated "high" (Dunlosky et al. 2013). Every tool here is built on that.
 
 ## What it can replace
 
-Learning Kit is built to be a free, offline alternative to the usual mix of apps people use to "learn from books". Each of these is good at something. None of them covers the whole job of taking a book from first look to remembered.
-
 | If you use… | It's good at… | What's missing, and what Learning Kit does instead |
 |---|---|---|
-| **Anki** | Spaced flashcards, very flexible | It starts blank, so you decide what's worth a card and how to read the book. Here the **Book Routine** produces the questions as you read, and **Flashcards** handle the facts. |
+| **Anki** | Spaced flashcards, very flexible | It starts blank, so you decide what's worth a card and how to read the book. Here **Multi-Pass Reading** produces your questions and answers as you read, and **Flashcards** keep the facts. |
 | **Quizlet** | Making and sharing study sets | It's built around studying a set now. Here the **Quiz** shows *why* after every answer and drills only the ones you missed. Your history stays on your computer. |
-| **Blinkist** and other book-summary apps | The gist of a book in 15 minutes | Reading someone else's summary is re-reading. You recall nothing yourself, so little of it sticks. Here you write the answers from memory, in your own words. |
-| **Readwise** and other highlight-review apps | Resurfacing your highlights | Seeing a highlight again is still re-reading. Here the **checks after a week and a month** make you answer from memory first, then look. |
-| **Spreeder** and other speed-reading apps | Pushing your words-per-minute up | Flashing words removes your ability to glance back, so you understand less of hard text. Here the **Speed Reader** is honest about that. It's for light reading, and Left jumps back a sentence. |
+| **Blinkist** and other book-summary apps | The gist of a book in 15 minutes | Reading someone else's summary is re-reading, so little of it sticks. Here a **Gist** reading takes about a sixth of your normal time, and you answer your own questions from memory before you close the book. |
+| **Readwise** and other highlight-review apps | Resurfacing your highlights | Seeing a highlight again is still re-reading. Here you map the book from memory, then check it, and your **scorecard** shows what you actually kept. |
+| **Spreeder** and other speed-reading apps | Pushing your words-per-minute up | Flashing words removes your ability to glance back, so you understand less of hard text. Here the time saving comes from reading less of the book, not from reading faster. The **Speed Reader** is for light reading only, and Left jumps back a sentence. |
 
 ## The tools
 
 | Tool | What it does |
 |---|---|
-| **Book Routine** | Takes a non-fiction book through three short sittings and two checks, one step at a time, each with a timer. Your answers go into a Markdown file per book. |
+| **Multi-Pass Reading** | Plan a reading from your own reading speed and a chosen depth, do it in timed passes, score it with six checks, and log it toward twenty hours of practice. Your notes go into a Markdown file per text. |
 | **Flashcards** | Spaced review from a plain text file (`question :: answer`). Cards you know come back less often. |
-| **Quiz** | Multiple choice from a JSON deck, with the reason after every answer. Drills the ones you missed. |
+| **Quiz** | Multiple choice from a JSON deck, with the reason after every answer. Drills the ones you missed. Comes with a deck for each unit of the Multi-Pass workbook. |
 | **Speed Reader** | One word at a time in the same spot. For light reading. |
 | **Typing** | Learn the Colemak keyboard layout on your normal keyboard, with no settings changed. |
 
@@ -80,8 +70,8 @@ python3 learning_kit.py
 ```
 
 The first time, a **tutorial** runs by itself. A ring shows one part of the window at a time, a card beside it says what that part is for, and you do one real thing before moving on:
-1. Add a book.
-2. Start its first sitting.
+1. Add something to read to your queue.
+2. Plan it and start its first pass.
 3. Review a flashcard.
 4. Answer a quiz question.
 5. Try the speed reader.
@@ -89,46 +79,58 @@ The first time, a **tutorial** runs by itself. A ring shows one part of the wind
 
 It takes about five minutes. The **▶ Tutorial** button runs it again any time. **F1** on any page explains that page.
 
-Your data lives in `~/.learning-kit/`: book progress, notes, card progress and quiz history. Set `LEARNING_KIT_HOME` to keep it somewhere else, such as a synced folder.
+Your data lives in `~/.learning-kit/`: your reading log and notes, card progress and quiz history. Set `LEARNING_KIT_HOME` to keep it somewhere else, such as a synced folder.
 
-## The book routine, step by step
+## Multi-Pass Reading, step by step
 
-| When | Sitting | Time |
+**1. Plan.** Give the length (pages, or words for an article) and choose a depth. The budget is your own normal reading time divided by the depth's number. The app works out your normal time from your reading speed, which you measure once.
+
+| Depth | Budget | What you come away with |
 |---|---|---|
-| Day 1 | **First look:** purpose, preview, optional skim, key words, 3 to 5 questions. Then stop. | ~20 min |
-| Day 2 | **Find the answers:** for each question, guess first, find the place, skim, read it properly, write the answer from memory. | ~25 min |
-| Day 4 | **Say it back:** two minutes out loud with the book closed, answer every question again, fix, pick one action. | ~20 min |
-| Week 2 | **Check:** answer every question from memory. | 5 min |
-| Month 1 | **Check:** same again. Then the book is done. | 5 min |
+| **Gist** | normal time ÷ 6 | What the book argues, how it's organized, and answers to your most important questions. Enough to decide whether to read it, or to talk about it briefly. It doesn't rival a full reading. |
+| **Working** | normal time ÷ 3 | The main idea of every important chapter, detailed answers to your questions, a map you can talk from, and page anchors to pull any passage in seconds. Enough to apply it. |
+| **Mastery** | normal time ÷ 2 | Everything in Working, plus the parts that matter read through in full. Half is the only ratio research has tested. |
 
-The app shows what's due today, runs a timer for each step and books the next sitting when you finish one. If you stop halfway, what you wrote is kept and the sitting stays due.
+**2. Read it in passes,** each with one job and a timer, all in one sitting:
 
-**A worked example.** Say you're reading a book on sleep:
-- **Monday (First look).** You write your purpose: *"I want to fall asleep faster so that I'm not wrecked at work."* The contents show three parts. The index keeps pointing to *light*, *caffeine* and *temperature*. You write three questions: *Why does caffeine at 3pm still matter at 11pm? How does light reset the clock? What room temperature helps, and why?* Then you stop. That took 20 minutes, and you haven't "read" anything yet.
-- **Tuesday (Find the answers).** For each question you guess out loud, find the pages, read them properly, close the book and write the answer from memory.
-- **Thursday (Say it back).** You explain the book out loud for two minutes, answer all three again, and pick one action: *no coffee after noon, starting tomorrow.*
-- **A week and a month later.** Five minutes each, answering from memory.
-
-The book is done, and you still know what it said.
-
-### Why each step is there
-
-| Step | Why | Evidence |
+| Pass | Job | Share of a Working budget |
 |---|---|---|
-| **A purpose first** | Reading toward a stated goal steers what you notice. | |
-| **Preview: how is the book built?** | Using a text's structure is one of the larger effects in reading research. | Hebert et al. 2016, 45 studies, mostly school-age readers |
-| **Questions before reading, and guess before you look** | Questions asked before reading raise what you learn about them, even when your first guess is wrong. Why and how questions do the most. | Pan & Carpenter 2023; Bisra et al. 2018, 64 studies |
-| **Stop, and come back tomorrow** | A gap between sittings, with sleep in between, strengthens memory. It feels slower, which is why people skip it. | Carpenter, Pan & Butler 2022 |
-| **Write answers from memory** | Recalling is the most effective study method tested. Quizzing yourself beats re-reading by about half a standard deviation. | Dunlosky et al. 2013; Yang et al. 2021, 222 studies |
-| **Read the answer at normal pace, and go back if you need to** | Going back over words is part of understanding. When readers were stopped from looking back, comprehension fell. | Schotter, Tran & Rayner 2014; Rayner et al. 2016 |
-| **Explain it out loud** | Explaining gives a small gain, and saying it beats writing it. | Lachner et al. 2021 |
-| **Two spaced checks** | Students who recalled each answer once in each of three spaced sessions kept 68% a week later. Those who recalled each three times in one session kept 26%. | Rawson et al. 2018, reviewed in Rawson & Dunlosky 2022 |
-| **No music with words** | Lyrics hurt reading. Music without words is about neutral. | Vasilev et al. 2018 |
-| **Five quiet minutes after** | Rest after learning seems to help. Promising, still debated. | |
+| 0 Aim | One sentence ending "...so that I can ___". Choose the depth, set the timer. | about 3% |
+| 1 Survey | Covers, contents, the start of the introduction, the end of the last chapter. Go on or stop. | about 8% |
+| 2 Scan | Every page, a second or two each, mapping where things are. | about 10% |
+| 3 Question | Key terms, then your questions. Question 1 is always: *what is the author's main argument, and the strongest reason they give?* | about 8% |
+| Reset | Optional: two minutes away from the page. | 2 minutes, extra |
+| 4 Hunt | Find and read closely only what answers your questions, two pages at most at a time, noting the page and top, middle or bottom. | about 50% |
+| 5 Read-through | Mastery only: the important chapters start to finish. | added time |
+| 6 Lock-in | Book closed: map it, explain it aloud for 2 minutes, mark what you're unsure of. Then open it, fix, and anchor every branch. | about 21% |
+
+If a pass runs over, the app takes the time out of the hunt, never the lock-in.
+
+**3. Score it** with six checks, against the text and not your feelings: time against budget, a 2-minute explanation, questions answered from memory (80% or better), errors (2 or fewer), gaps (fewer each time), and seconds to pull an exact sentence (15 or fewer; the app has a stopwatch for it). For every check you miss, it shows the likely cause and the one thing to change, and reminds you of that change at your next reading.
+
+**4. Practise.** Every reading is logged toward twenty hours, in three stages: articles first, then short books, then full books. Each stage starts at Mastery. After two readings in a row that meet every target, the app recommends Working, and after a Working miss it moves you back to Mastery. So your speed comes from your results, not from a target time. At 5, 10 and 20 hours it asks for a checkpoint: read at Working depth, then count how many points of an independent summary (a review, a study guide) your map caught. The log is also saved as a spreadsheet file (`practice-log.csv`).
+
+The method itself isn't written into the code. It's a data file, `methods/multi-pass.json`, made from the same source as the system's workbook. Change the method there and the app follows.
+
+### Why each part is there, and what the evidence says
+
+| Claim | Verdict | Evidence |
+|---|---|---|
+| Training your eyes lets you read thousands of words a minute with full understanding. | Rejected | Clear vision covers about 15 characters a glance; understanding falls sharply above about 600 words a minute (Rayner et al. 2016; McConkie & Rayner 1975; Carver 1985). |
+| Selective reading (survey, scan, hunt) gets a text's main ideas in a fraction of the time. | Partly supported | Skimming the whole text beat reading half of it on important ideas in one experiment, not in another, and never on details (Duggan & Payne 2009). |
+| In half your normal time, selective reading can match a full reading on the main ideas. | Partly supported | Half is the one ratio tested (Duggan & Payne 2009). Skimming without a target loses important and unimportant material alike (Masson 1982), which is why every reading has an aim and questions. |
+| A third of your normal time (Working) keeps the main ideas and your answers. | Untested | No study has tested it. The scorecard and the checkpoints test it on you. |
+| Writing questions before reading improves learning of what they ask. | Supported | 97 comparisons pooled (St. Hilaire et al. 2024). |
+| Recalling it from memory right after reading makes it usable now. | Supported, with a limit | Testing beats restudy at delays under a day too (Rowland 2014; Adesope et al. 2017), but five minutes later rereading did as well (Roediger & Karpicke 2006). The immediate gain is finding and fixing your gaps. |
+| You have to sleep on it before you can use it. | Rejected | Sleep helps you keep it (Diekelmann & Born 2010), not use it. |
+| Page anchors let you pull a passage in seconds. | Plausible, weakly supported | People remember where information is better than the information (Sparrow et al. 2011), but a related finding failed to replicate (Camerer et al. 2018). You time it yourself. |
+| You can tell how well you understood by how it feels. | Rejected | Readers judge their own understanding poorly (Thiede et al. 2003). Hence the scorecard. |
+| Twenty hours of practice makes the skill usable. | A rule of thumb | Kaufman's working figure (Kaufman 2013); practice with fast feedback is what drives improvement (Ericsson et al. 1993). |
 
 **What we left out:**
-- **Taking in pages at a glance.** The eye can only see a few letters sharply at a time, and no study we found shows meaning being taken in from whole pages without reading them. The skim in the First look is there to show you how the book is laid out. It doesn't absorb it. If flipping every page helps you settle in, keep it; it's marked optional.
-- **"Learning styles" and left-brain/right-brain claims.** These are well-documented myths (Pashler et al. 2008).
+- **Taking in pages at a glance.** The eye sees only a few letters sharply at a time, and no study we found shows meaning taken in from pages without reading them. The scan maps where things are. It doesn't absorb them.
+- **Waiting days between sittings.** An earlier version of this app spread a book over a month. Spacing helps you *keep* a book, so that's what Flashcards and Quiz are for. It isn't needed to *use* one, so a reading now happens in one sitting.
+- **"Learning styles" and left-brain/right-brain claims.** Well-documented myths (Pashler et al. 2008; Nielsen et al. 2013).
 
 ### About speed reading
 
@@ -136,7 +138,7 @@ The speed reader is honest about what it's for. Showing words one at a time feel
 
 ### About the flashcard schedule
 
-A card you get right comes back in 2 days, then 4, 8, 16, and every 32 days after that. A card you miss comes back the next day and starts over. Spacing your reviews out matters a lot. The exact schedule matters much less: experiments find growing gaps and equal gaps about the same over the long run (Karpicke & Roediger 2007; Latimier et al. 2021). We use growing gaps because they keep the daily pile small.
+A card you get right comes back in 2 days, then 4, 8, 16, and every 32 days after that. A card you miss comes back the next day and starts over. Spacing your reviews out matters a lot: students who recalled each answer once in each of three spaced sessions kept 68% a week later, against 26% for three recalls in one session (Rawson et al. 2018, reviewed in Rawson & Dunlosky 2022). The exact schedule matters much less: experiments find growing gaps and equal gaps about the same over the long run (Karpicke & Roediger 2007; Latimier et al. 2021). We use growing gaps because they keep the daily pile small.
 
 ### About Colemak
 
@@ -164,11 +166,14 @@ What is spaced review? :: Seeing a card again just before you'd forget it
 
 ## Screenshots
 
-![Home: five tools, and the tutorial card beside the window.](docs/home.png)
-*Home: five tools, and the tutorial card beside the window.*
+![Home: five tools.](docs/home.png)
+*Home: five tools.*
 
-![A Book Routine sitting: one step, a timer, and a box for your answer.](docs/sitting.png)
-*A Book Routine sitting: one step, a timer, and a box for your answer.*
+![Planning a reading: length, depth, and the budget split between the passes.](docs/plan.png)
+*Planning a reading: length, depth, and the budget split between the passes.*
+
+![After a reading: six checks, the fault finder, and the one thing to change.](docs/score.png)
+*After a reading: six checks, the fault finder, and the one thing to change.*
 
 ![Quiz: every answer shows why, with its source.](docs/quiz.png)
 *Quiz: every answer shows why, with its source.*
@@ -181,31 +186,39 @@ What is spaced review? :: Seeing a card again just before you'd forget it
 These come from the same studio and the same problem: learning a lot with little time.
 
 - **[Transcribe Folder](https://github.com/sebaytlabs/transcribe-folder).** Turn lectures, courses and talks into searchable text, then pull your questions and cards from it.
-- **[SimpleBrain](https://github.com/sebaytlabs/simplebrain).** A notes app with a *Learning Note* for each book. Each sitting becomes a task that appears on its day, and the notes link to everything else you know.
-- **[Day Blocks](https://github.com/sebaytlabs/day-blocks).** Give reading a fixed block in your week, so the sittings actually happen.
+- **[SimpleBrain](https://github.com/sebaytlabs/simplebrain).** A notes app with a *Learning Note* for each book, linked to everything else you know.
+- **[Day Blocks](https://github.com/sebaytlabs/day-blocks).** Give reading a fixed block in your week, so the twenty hours of practice actually happen.
 
 ## Limits, plainly
 
-- The evidence behind the routine mostly comes from students and short texts. Whole books over a month are a reasonable extension, not a tested one.
-- The app doesn't know your book. The questions and answers are yours, and their quality is what you get out.
+- The tested evidence mostly comes from students and short texts. Whole books are a reasonable extension, not a tested one, and the Working and Gist ratios are untested: your scorecard is the test.
+- The app doesn't know your book. The aim, questions and map are yours, and their quality is what you get out.
+- Twenty hours is a rule of thumb, not a guarantee.
 - No sync between devices. Point `LEARNING_KIT_HOME` at a synced folder if you need that.
 
 ## Sources
 
-- Bisra, K., et al. (2018). Inducing self-explanation: a meta-analysis. *Educational Psychology Review*, 30, 703–725.
-- Carpenter, S. K., Pan, S. C., & Butler, A. C. (2022). The science of effective learning with spacing and retrieval practice. *Nature Reviews Psychology*, 1, 496–511.
+- Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: a meta-analysis of practice testing. *Review of Educational Research*, 87(3), 659–701.
+- Camerer, C. F., et al. (2018). Evaluating the replicability of social science experiments in Nature and Science between 2010 and 2015. *Nature Human Behaviour*, 2, 637–644.
+- Carver, R. P. (1985). How good are some of the world's best readers? *Reading Research Quarterly*, 20(4), 389–419.
+- Diekelmann, S., & Born, J. (2010). The memory function of sleep. *Nature Reviews Neuroscience*, 11, 114–126.
+- Duggan, G. B., & Payne, S. J. (2009). Text skimming: the process and effectiveness of foraging through text under time pressure. *Journal of Experimental Psychology: Applied*, 15(3), 228–242.
 - Dunlosky, J., et al. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
-- Hebert, M., et al. (2016). Effects of text structure instruction on expository reading comprehension: a meta-analysis. *Journal of Educational Psychology*, 108(5), 609–629.
+- Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. *Psychological Review*, 100(3), 363–406.
 - Karpicke, J. D., & Roediger, H. L. (2007). Expanding retrieval practice promotes short-term retention, but equally spaced retrieval enhances long-term retention. *JEP: Learning, Memory, and Cognition*, 33(4), 704–719.
-- Lachner, A., et al. (2021). Learning by explaining orally or in written form? *Learning and Instruction*, 74.
+- Kaufman, J. (2013). *The First 20 Hours: How to Learn Anything... Fast!* Portfolio/Penguin.
 - Latimier, A., Peyre, H., & Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*, 33, 959–987.
-- Pan, S. C., & Carpenter, S. K. (2023). Prequestioning and pretesting effects: a review. *Educational Psychology Review*, 35, 97.
+- Masson, M. E. J. (1982). Cognitive processes in skimming stories. *JEP: Learning, Memory, and Cognition*, 8, 400–417.
+- McConkie, G. W., & Rayner, K. (1975). The span of the effective stimulus during a fixation in reading. *Perception and Psychophysics*, 17, 578–586.
+- Nielsen, J. A., et al. (2013). An evaluation of the left-brain vs. right-brain hypothesis with resting state functional connectivity MRI. *PLoS ONE*, 8(8), e71275.
 - Pashler, H., et al. (2008). Learning styles: concepts and evidence. *Psychological Science in the Public Interest*, 9(3), 105–119.
 - Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: an underexplored but potent technique. *Current Directions in Psychological Science*, 31(4), 362–368.
 - Rayner, K., Schotter, E. R., Masson, M. E. J., Potter, M. C., & Treiman, R. (2016). So much to read, so little time: how do we read, and can speed reading help? *Psychological Science in the Public Interest*, 17(1), 4–34.
-- Schotter, E. R., Tran, R., & Rayner, K. (2014). Don't believe what you read (only once): comprehension is supported by regressions during reading. *Psychological Science*, 25(6), 1218–1226.
-- Vasilev, M. R., Kirkby, J. A., & Angele, B. (2018). Auditory distraction during reading: a Bayesian meta-analysis. *Perspectives on Psychological Science*, 13(5), 567–597.
-- Yang, C., et al. (2021). Testing (quizzing) boosts classroom learning: a systematic and meta-analytic review. *Psychological Bulletin*, 147(4), 399–435.
+- Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: taking memory tests improves long-term retention. *Psychological Science*, 17(3), 249–255.
+- Rowland, C. A. (2014). The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. *Psychological Bulletin*, 140(6), 1432–1463.
+- Sparrow, B., Liu, J., & Wegner, D. M. (2011). Google effects on memory: cognitive consequences of having information at our fingertips. *Science*, 333, 776–778.
+- St. Hilaire, K. J., Chan, J. C. K., & Ahn, D. (2024). Guessing as a learning intervention: a meta-analytic review of the prequestion effect. *Psychonomic Bulletin and Review*, 31, 411–441.
+- Thiede, K. W., Anderson, M. C. M., & Therriault, D. (2003). Accuracy of metacognitive monitoring affects learning of texts. *Journal of Educational Psychology*, 95(1), 66–73.
 
 ## Tests
 
