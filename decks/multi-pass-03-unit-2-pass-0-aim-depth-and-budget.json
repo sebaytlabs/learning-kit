@@ -48,7 +48,7 @@
   {
    "q": "How do you work out your normal reading time for a book?",
    "options": [
-    "Pages × words per page ÷ your Unit 0 words per minute",
+    "Pages × words per page ÷ your measured reading speed (words a minute)",
     "Pages ÷ 4",
     "Chapters × 30 minutes",
     "The time the publisher prints on the back"

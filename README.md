@@ -38,7 +38,7 @@ Re-reading and highlighting *feel* productive, but they rate "low" for learning.
 | Tool | What it does |
 |---|---|
 | **Multi-Pass Reading** | Plan a reading from your own reading speed and a chosen depth, do it in timed passes, score it with six checks, and log it toward twenty hours of practice. Your notes go into a Markdown file per text. |
-| **Quiz** | Multiple choice from a JSON deck, with the reason after every answer. Drills the ones you missed. Comes with a deck for each unit of the Multi-Pass workbook. |
+| **Quiz** | Multiple choice from a JSON deck, with the reason after every answer. Drills the ones you missed. Comes with a deck for each part of the Multi-Pass method. |
 | **Typing** | Learn the Colemak keyboard layout on your normal keyboard, with no settings changed. |
 
 ## Download
@@ -78,7 +78,7 @@ Your data lives in `~/.learning-kit/`: your reading log and notes, and quiz hist
 
 ## Multi-Pass Reading, step by step
 
-**1. Plan.** Give the length (pages, or words for an article) and choose a depth. The budget is your own normal reading time divided by the depth's number. The app works out your normal time from your reading speed, which you measure once.
+**1. Plan.** Give the length (pages, or words for an article) and choose a depth. The budget is your own normal reading time divided by the depth's number. The app works out your normal time from your reading speed, which you measure once with the built-in **reading test**: you read a short article at your normal pace with a timer running, then answer ten questions about it from memory and mark them against the answer key, explain it aloud for two minutes, and find three sentences in it. The speed is saved only if at least 80 percent of your answers are right, so every budget starts from a speed you actually understand at. You can also type a speed in.
 
 | Depth | Budget | What you come away with |
 |---|---|---|

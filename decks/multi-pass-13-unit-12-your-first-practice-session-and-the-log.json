@@ -65,7 +65,7 @@
     "3 Question"
    ],
    "answer": 0,
-   "why": "Taught in Unit 2. Pass 0: Aim, depth and budget."
+   "why": "0 Aim: Decide what you want, how deep, and how long."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Covers, contents, introduction, ending. Go on or stop. One-sentence summary.\"",
@@ -76,7 +76,7 @@
     "Reset"
    ],
    "answer": 0,
-   "why": "Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+   "why": "1 Survey: Learn what the book is and how it is built; decide to go on or stop."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Every page, a second or two each. Stars, dashes, page numbers.\"",
@@ -87,7 +87,7 @@
     "4 Hunt"
    ],
    "answer": 0,
-   "why": "Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+   "why": "2 Scan: Page through everything once to map where things are."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Key terms. Q1 is always the main argument and best reason; one question per starred chapter.\"",
@@ -98,7 +98,7 @@
     "5 Read-through"
    ],
    "answer": 0,
-   "why": "Taught in Unit 4. Pass 3: Key terms and questions."
+   "why": "3 Question: Pull out key terms; write the questions you want answered."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Optional, two minutes.\"",
@@ -109,7 +109,7 @@
     "6 Lock-in"
    ],
    "answer": 0,
-   "why": "Taught in Unit 5. Pass 4: The Hunt."
+   "why": "Reset: Optional: two minutes away from the page."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Sweep, dip (two pages at most), note the answer with page and T, M or B.\"",
@@ -120,7 +120,7 @@
     "0 Aim"
    ],
    "answer": 0,
-   "why": "Taught in Unit 5. Pass 4: The Hunt."
+   "why": "4 Hunt: Find and read closely only what answers your questions; note pages."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Starred chapters start to finish; never stall.\"",
@@ -131,7 +131,7 @@
     "1 Survey"
    ],
    "answer": 0,
-   "why": "Taught in Unit 8. Pass 5: The read-through, for Mastery only."
+   "why": "5 Read-through: Mastery only: read the important parts start to finish."
   },
   {
    "q": "The whole system on one page. Which pass is this? \"Book closed: map, explain aloud 2 minutes, mark sure or unsure. Then check, fix, anchor every branch, and score.\"",
@@ -142,7 +142,7 @@
     "2 Scan"
    ],
    "answer": 0,
-   "why": "Taught in Unit 6. Pass 6: Lock it in, right away."
+   "why": "6 Lock-in: Book closed: map it, explain it aloud; then check, fix, and anchor pages."
   }
  ]
 }

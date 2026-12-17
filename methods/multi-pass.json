@@ -41,6 +41,110 @@
  "min_budget_minutes": 20,
  "book_words": 15000,
  "words_per_page": 300,
+ "words_per_page_how": "Count the words in three full lines, divide by 3, and multiply by the lines on a full page; paperbacks run 250 to 350 words a page. Leave out notes and the index.",
+ "pull_steps": [
+  "Find the branch on your map. Read its anchor, for example 42M.",
+  "Open to the page and look at the matching third of it: top, middle or bottom.",
+  "Sweep that area for the key term, then read the sentence."
+ ],
+ "baseline": {
+  "title": "Food in a Can: How Heat and a Seal Beat Decay",
+  "paragraphs": [
+   "For most of history, food was plentiful at harvest and scarce the rest of the year, and the oldest problem in the kitchen was keeping it from rotting. People dried it, salted it, smoked it, pickled it in vinegar and packed it in sugar, and every one of these methods changed the food along the way. Canning was the first method that could keep food close to its fresh state for years, and its story comes down to three things: heat, a seal, and the container.",
+   "The method was born of war. In 1795, France, fighting on several fronts, offered a prize for a better way to preserve food for its armies and navy. The man who won it was Nicolas Appert, a Paris confectioner who had spent more than a decade experimenting. Appert packed food into thick glass bottles, closed them with corks held down by wire and sealed with wax, and then boiled the bottles in water for a length of time that depended on the food. In 1810 the government awarded him 12,000 francs, on the condition that he publish his method, and that same year he did, in a book on preserving all kinds of animal and vegetable foods.",
+   "Heat was the first half of Appert's secret, although he did not know why it worked. He believed that air spoiled food and that heating drove off its harmful effect. The real explanation came half a century later, when the French scientist Louis Pasteur showed in the 1860s that fermentation and decay are caused by microorganisms. Heating food to a high enough temperature for long enough kills the bacteria, yeasts and molds that would otherwise feed on it. Appert had found a working method long before anyone could say what it was working against.",
+   "The seal was the second half. Killing the microbes inside a jar is pointless if new ones can get in afterward, so the container must be closed before or during heating and stay airtight until it is opened. Appert's corks and wax did this well enough to impress the French navy, which tested his bottles on long voyages. Today's cans are sealed by machine: the edge of the lid and the rim of the can are rolled together into a tight, interlocking fold called a double seam.",
+   "Glass, though, was heavy and broke easily, and the third part of the story is the container. In 1810, the same year Appert published, a merchant in England named Peter Durand received a patent for preserving food in vessels of glass, pottery, tin or other metals. The tin can was really a can of iron coated with a thin layer of tin, which kept the iron from rusting. Two English engineers, Bryan Donkin and John Hall, bought the patent, and by 1813 they had opened a factory in Bermondsey, in south London, that supplied canned meat and vegetables to the Royal Navy.",
+   "Early cans were nothing like the ones on a supermarket shelf. Each was made by hand: a worker cut the tinplate, bent it into a cylinder and soldered the seams, and a skilled worker might make only a few dozen in a day. The cans were thick and heavy, and the instructions on some of them told the user to open them with a chisel and a hammer. The first patented can openers did not appear until the 1850s, nearly half a century after the first cans.",
+   "Mass production changed everything. Through the nineteenth century, machines took over the cutting, shaping and sealing of cans, and canned food became cheap enough for ordinary households. Armies remained major customers, and the American Civil War of the 1860s introduced canned food to many soldiers, who carried the habit home. By the end of the century, canned fruit, vegetables, fish, milk and meat were sold across Europe and North America, and fish caught in places as distant as Alaska could reach a city table.",
+   "Canning brought a danger of its own. One bacterium, Clostridium botulinum, survives ordinary boiling by forming tough, dormant spores. In a sealed can with little oxygen and little acid, such as canned beans, corn or meat, the spores can wake, multiply and produce botulinum toxin, one of the most powerful poisons known. That is why low-acid foods must be heated well above the boiling point of water, which is done under pressure, while acidic foods such as tomatoes and most fruits can safely be processed in boiling water. A can that bulges, or spurts when it is opened, is a warning sign and should be thrown away.",
+   "Early cans had a quieter problem as well: the solder that sealed them contained lead. Some historians have argued that lead from canned food helped weaken the men of the British Franklin expedition, which vanished in the Arctic in the 1840s, although that theory is still debated. Lead solder was phased out of food cans in the United States by the 1990s.",
+   "Modern cans are made of steel or aluminum, often with a thin plastic lining between the food and the metal, and a single production line can fill and seal hundreds of cans a minute. The process is still Appert's: fill, seal, heat, cool. Properly canned food stays safe for years, although its taste, color and texture slowly decline.",
+   "Refrigerators and freezers now preserve much of what we eat, but the can is still everywhere, from emergency kits to military rations. It needs no electricity, it survives being dropped, and it keeps food for years. The principle has not changed since 1810: food lasts when heat kills what would spoil it, a seal keeps new microbes out, and a container holds the whole thing together."
+  ],
+  "words": 950,
+  "questions": [
+   {
+    "type": "M",
+    "type_name": "Main idea",
+    "q": "According to the article, what three things does the story of canning come down to?",
+    "answer": "Heat, a seal, and the container."
+   },
+   {
+    "type": "D",
+    "type_name": "Detail",
+    "q": "Who won the French prize for preserving food, and how much was it?",
+    "answer": "Nicolas Appert, 12,000 francs (awarded in 1810)."
+   },
+   {
+    "type": "M",
+    "type_name": "Main idea",
+    "q": "Why does heating preserve food?",
+    "answer": "It kills the microorganisms (bacteria, yeasts, molds) that cause decay."
+   },
+   {
+    "type": "D",
+    "type_name": "Detail",
+    "q": "Who explained why heating worked, and roughly when?",
+    "answer": "Louis Pasteur, in the 1860s."
+   },
+   {
+    "type": "M",
+    "type_name": "Main idea",
+    "q": "Why is the seal as important as the heat?",
+    "answer": "Without an airtight seal, new microbes get in after heating and the food spoils anyway."
+   },
+   {
+    "type": "D",
+    "type_name": "Detail",
+    "q": "What was a \"tin can\" actually made of?",
+    "answer": "Iron coated with a thin layer of tin."
+   },
+   {
+    "type": "M",
+    "type_name": "Main idea",
+    "q": "Why must low-acid foods such as beans be heated under pressure?",
+    "answer": "Botulinum spores survive ordinary boiling, so low-acid foods need temperatures above boiling, which takes pressure."
+   },
+   {
+    "type": "D",
+    "type_name": "Detail",
+    "q": "When were the first can openers patented?",
+    "answer": "In the 1850s."
+   },
+   {
+    "type": "I",
+    "type_name": "Inference",
+    "q": "Why did some early cans tell the user to open them with a chisel and a hammer?",
+    "answer": "No can openers existed yet, and the cans were thick and heavy."
+   },
+   {
+    "type": "I",
+    "type_name": "Inference",
+    "q": "Why does the author think the can is still useful when we have refrigerators and freezers?",
+    "answer": "It needs no electricity, survives rough handling, and keeps food for years."
+   }
+  ],
+  "find": [
+   {
+    "item": "The year Appert was awarded the prize, and how much it was.",
+    "paragraph": 2,
+    "starts": "In 1810 the government awarded him 12,000 francs"
+   },
+   {
+    "item": "What the fold that seals a modern can is called.",
+    "paragraph": 4,
+    "starts": "Today's cans are sealed by machine"
+   },
+   {
+    "item": "The bacterium that survives ordinary boiling.",
+    "paragraph": 8,
+    "starts": "One bacterium, Clostridium botulinum, survives ordinary boiling"
+   }
+  ],
+  "explain_minutes": 2,
+  "pass_percent": 80
+ },
  "passes": [
   {
    "num": "0",
@@ -213,7 +317,7 @@
     "Branch map from memory: aim in the middle, first branch the main argument and best reason, one to three words a branch.",
     "Explain it aloud for 2 minutes. Question-mark where you stall.",
     "Mark each branch sure or unsure.",
-    "Open the book: in the second colour fix errors, fill gaps, anchor every branch. Count errors and gaps for the scorecard."
+    "Open the book: with a pen of a second colour, fix errors, fill gaps, anchor every branch. Count errors and gaps for the scorecard."
    ],
    "unit": 6,
    "optional": false,
