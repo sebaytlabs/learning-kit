@@ -5,7 +5,6 @@
   "comment": "Read a book. Remember it.",
   "categories": "Education;",
   "data": [
-    "cards",
     "decks",
     "methods"
   ],
