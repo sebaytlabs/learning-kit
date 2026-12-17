@@ -1,5 +1,4 @@
 """Logic tests (no windows).  python3 -m unittest discover tests"""
-import datetime as dt
 import json
 import os
 import sys
@@ -10,30 +9,10 @@ from pathlib import Path
 os.environ["LEARNING_KIT_HOME"] = tempfile.mkdtemp()
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import cards  # noqa: E402
 import quiz  # noqa: E402
-import reader  # noqa: E402
 import multipass  # noqa: E402
 from common import save_json  # noqa: E402
 
-D = dt.date(2026, 1, 1)
-
-
-class ReaderTest(unittest.TestCase):
-    def test_words_strip_markdown(self):
-        self.assertEqual(reader.words("# Title\nSome **bold** and [a link](http://x)."),
-                         ["Title", "Some", "bold", "and", "a", "link."])
-
-    def test_sentence_end_gets_longer(self):
-        self.assertGreater(reader.delay_ms("end.", 300), reader.delay_ms("mid", 300))
-        self.assertEqual(reader.delay_ms("mid", 300), 200)
-
-    def test_sentence_starts(self):
-        self.assertEqual(reader.sentence_starts("One two. Three! Four".split()), [0, 2, 3])
-
-    def test_focus(self):
-        self.assertEqual(reader.focus_index("a"), 0)
-        self.assertEqual(reader.focus_index("reading"), 2)
 
 
 class MultiPassTest(unittest.TestCase):
@@ -172,26 +151,6 @@ class QuizTest(unittest.TestCase):
         self.assertEqual(h["D"]["missed"], ["one"])
         h = quiz.record(h, [(q1, True)])
         self.assertEqual(h["D"]["missed"], [])
-
-
-class CardsTest(unittest.TestCase):
-    def test_parse(self):
-        self.assertEqual(cards.parse("# c\nQ :: A :: B\nbad line\n :: x\n"), [("Q", "A :: B")])
-
-    def test_boxes(self):
-        p = {}
-        cards.grade(p, "q", True, D)
-        self.assertEqual(p[cards.key("q")]["due"], "2026-01-03")
-        cards.grade(p, "q", True, D)
-        self.assertEqual(p[cards.key("q")]["due"], "2026-01-05")
-        cards.grade(p, "q", False, D)
-        self.assertEqual(p[cards.key("q")], {"box": 0, "due": "2026-01-02"})
-
-    def test_due(self):
-        p = {}
-        cs = [("a", "1"), ("b", "2")]
-        cards.grade(p, "a", True, D)
-        self.assertEqual(cards.due(cs, p, D), [("b", "2")])
 
 
 if __name__ == "__main__":

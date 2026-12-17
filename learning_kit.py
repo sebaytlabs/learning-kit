@@ -3,7 +3,7 @@
 
   python3 learning_kit.py
 
-Pages: Home, Multi-Pass Reading, Flashcards, Quiz, Speed Reader, Typing. Every page opens on a start screen that says
+Pages: Home, Multi-Pass Reading, Quiz, Typing. Every page opens on a start screen that says
 what it's for and how to use it; nothing starts until you press a button. Press F1 on any page for help.
 """
 import datetime as dt
@@ -12,23 +12,20 @@ import random
 import sys
 import time
 import tkinter as tk
-import tkinter.simpledialog  # noqa: F401  (New card file / New deck)
-from pathlib import Path
-from tkinter import filedialog, messagebox
+import tkinter.simpledialog  # noqa: F401  (New deck, reading speed)
+from tkinter import messagebox
 
-import cards
 import colemak
 import multipass
 import quiz
-import reader
 from appkit import BG, DIM, FG, FONT, LINE, PANEL, App, Page, handle_cli, open_path
 from common import DATA, HERE, load_json, save_json, slug
 
 ACCENT = "#3b5bdb"
 GOOD, BAD = "#2f9e44", "#e03131"
-MY_CARDS, MY_DECKS = DATA / "my-cards", DATA / "my-decks"
+MY_DECKS = DATA / "my-decks"
 ABOUT = ("Learning Kit\n\nSmall tools for reading nonfiction fast and still remembering it.\n"
-         "Free and open source (MIT), by Sebayt Labs.\n\nYour books, notes, cards and scores are kept in:\n"
+         "Free and open source (MIT), by Sebayt Labs.\n\nYour reading log, notes and scores are kept in:\n"
          f"{DATA}")
 
 
@@ -40,16 +37,13 @@ class Home(Page):
     def __init__(self, parent, app):
         super().__init__(parent, app)
         self.title("Read a book. Remember it.",
-                   "Five small tools. Start with Multi-Pass Reading; Flashcards and Quiz keep what you read.")
+                   "Three small tools. Start with Multi-Pass Reading.")
         grid = self.grid = tk.Frame(self.body, bg=BG)
         grid.pack(fill="both", expand=True)
         tools = [
             ("multipass", "Multi-Pass Reading", "Nonfiction in a third to a half of your usual time: timed "
                                                 "passes, then a scorecard."),
-            ("cards", "Flashcards", "Facts you want to keep. Cards you know come back less often; "
-                                    "cards you miss come back tomorrow."),
             ("quiz", "Quiz", "Multiple-choice questions on a book, with the reason after every answer."),
-            ("reader", "Speed Reader", "Words flash one at a time in the same spot. For light, easy reading."),
             ("typing", "Typing", "Learn the Colemak keyboard layout on the keyboard you already have."),
         ]
         for i, (key, name, what) in enumerate(tools):
@@ -507,159 +501,6 @@ class MultiPassPage(Page):
         pass
 
 
-# ------------------------------------------------------------------ Flashcards
-def card_files():
-    MY_CARDS.mkdir(parents=True, exist_ok=True)
-    return sorted(MY_CARDS.glob("*.txt")) + sorted((HERE / "cards").glob("*.txt"))
-
-
-class CardsPage(Page):
-    HELP = ("Flashcards\n\n1. Make a card file with 'New card file' (or use the example).\n"
-            "2. Add cards: type a question and its answer and press Add card.\n"
-            "3. Press Review. Say the answer to yourself, press Space to see it, then 1 if you missed it or 2 if you "
-            "had it.\n\nCards you know come back after 1, 2, 4, 8, 16, then 32 days. Missed cards come back "
-            "tomorrow and once more today.")
-    HINT = "Pick a card file, then press Review."
-
-    def __init__(self, parent, app):
-        super().__init__(parent, app)
-        self.home()
-
-    def home(self):
-        self.unbind_keys()
-        self.clear()
-        self.title("Flashcards", "Keep facts for good with a few minutes a day. Only the cards that are due show up.")
-        self.steps(["Pick a card file below, or make a new one.",
-                    "Add cards: a question and its answer.",
-                    "Press Review. Answer in your head, press Space, then 1 = missed it, 2 = had it.",
-                    "Come back tomorrow. Cards you know show up less and less often."])
-        today = dt.date.today()
-        self.review_btns = []
-        for f in card_files():
-            cs = cards.parse(f.read_text(encoding="utf-8"))
-            prog = load_json(self.state_file(f), {})
-            due = len(cards.due(cs, prog, today))
-            r = self.card()
-            tk.Label(r, text=f.stem.replace("-", " ").capitalize(), bg=PANEL, fg=FG, font=(FONT, 12, "bold")).pack(
-                side="left", padx=14, pady=10)
-            tk.Label(r, text=f"{len(cs)} cards  ·  {due} due today", bg=PANEL, fg=GOOD if due else DIM,
-                     font=(FONT, 11)).pack(side="left")
-            b = self.button(r, "Review", lambda f=f: self.review(f), state="normal" if due else "disabled")
-            b.pack(side="right", padx=(4, 10), pady=6)
-            self.review_btns.append((f, b))
-            self.button(r, "Add cards", lambda f=f: self.adder(f), primary=False).pack(side="right", padx=4)
-            self.button(r, "Edit file", lambda f=f: open_path(f), primary=False).pack(side="right", padx=4)
-        self.button(self.row(pady=10), "+  New card file", self.new_file, primary=False).pack(side="left")
-
-    def hidden(self):
-        self.unbind_keys()
-        self.home()
-
-    def state_file(self, f):
-        return DATA / "cards" / f"{f.stem}-{cards.key(str(f.resolve()))}.json"
-
-    def new_file(self):
-        name = tk.simpledialog.askstring("New card file", "What are these cards about?", parent=self)
-        if not name:
-            return
-        f = MY_CARDS / (slug(name) + ".txt")
-        if not f.exists():
-            f.write_text(f"# {name}\n# One card per line:  question :: answer\n", encoding="utf-8")
-        self.adder(f)
-
-    def adder(self, f):
-        self.clear()
-        self.title(f"Add cards: {f.stem.replace('-', ' ')}",
-                   "Type a question and its answer. Press Enter in the answer box to add it and start the next one.")
-        q, a = tk.StringVar(), tk.StringVar()
-        for label, var in (("Question", q), ("Answer", a)):
-            r = self.row()
-            tk.Label(r, text=label, bg=BG, fg=FG, font=(FONT, 12), width=10, anchor="w").pack(side="left")
-            e = tk.Entry(r, textvariable=var, font=(FONT, 13), relief="solid", bd=1)
-            e.pack(side="left", fill="x", expand=True, ipady=5)
-            if label == "Question":
-                first = e
-            else:
-                e.bind("<Return>", lambda ev: add())
-        added = self.text("", 11, GOOD)
-
-        def add():
-            if not (q.get().strip() and a.get().strip()):
-                self.app.say("Both a question and an answer, please.")
-                return
-            with open(f, "a", encoding="utf-8") as fh:
-                fh.write(f"{q.get().strip().replace('::', ':')} :: {a.get().strip()}\n")
-            added.config(text=f"Added: {q.get().strip()}")
-            q.set("")
-            a.set("")
-            first.focus_set()
-        r = self.row(pady=12)
-        self.button(r, "Add card", add).pack(side="left")
-        self.button(r, "Done", self.home, primary=False).pack(side="left", padx=8)
-        first.focus_set()
-
-    def review(self, f):
-        self.file = f
-        self.cards = cards.parse(f.read_text(encoding="utf-8"))
-        self.progress = load_json(self.state_file(f), {})
-        self.queue = cards.due(self.cards, self.progress, dt.date.today())
-        random.shuffle(self.queue)
-        self.retry, self.count, self.missed = set(), 0, 0
-        self.app.bind("<space>", lambda e: self.reveal())
-        self.app.bind("1", lambda e: self.answer(False))
-        self.app.bind("2", lambda e: self.answer(True))
-        self.show_card()
-
-    def unbind_keys(self):
-        for k in ("<space>", "1", "2"):
-            self.app.unbind(k)
-
-    def show_card(self):
-        self.clear()
-        self.revealed = False
-        if not self.queue:
-            self.unbind_keys()
-            self.title("All caught up.", f"Reviewed {self.count}, missed {self.missed}. Come back tomorrow.")
-            self.button(self.row(), "Back to card files", self.home).pack(side="left")
-            return
-        self.text(f"{len(self.queue)} left today  ·  {self.file.stem.replace('-', ' ')}", 11, DIM)
-        c = self.card(pady=20)
-        tk.Label(c, text=self.queue[0][0], bg=PANEL, fg=FG, font=(FONT, 20, "bold"), wraplength=700).pack(pady=(40, 10))
-        self.ans = tk.Label(c, text="", bg=PANEL, fg=ACCENT, font=(FONT, 17), wraplength=700)
-        self.ans.pack(pady=(0, 40))
-        self.r = self.row(pady=10)
-        self.button(self.r, "Show answer  (Space)", self.reveal).pack()
-        self.button(self.row(pady=20), "Stop for today", self.home, primary=False).pack(side="left")
-        self.app.say("Say the answer to yourself first, then press Space.")
-
-    def reveal(self):
-        if self.revealed or not self.queue:
-            return
-        self.revealed = True
-        self.ans.config(text=self.queue[0][1])
-        for w in self.r.winfo_children():
-            w.destroy()
-        tk.Button(self.r, text="1   Missed it", command=lambda: self.answer(False), bg=BAD, fg="white", relief="flat",
-                  font=(FONT, 12, "bold"), padx=18, pady=8).pack(side="left", padx=8)
-        tk.Button(self.r, text="2   Had it", command=lambda: self.answer(True), bg=GOOD, fg="white", relief="flat",
-                  font=(FONT, 12, "bold"), padx=18, pady=8).pack(side="left", padx=8)
-        self.app.say("Be honest: 1 if you missed it, 2 if you had it.")
-
-    def answer(self, got):
-        if not self.revealed:
-            return
-        q, a = self.queue.pop(0)
-        if q not in self.retry:
-            cards.grade(self.progress, q, got, dt.date.today())
-            save_json(self.state_file(self.file), self.progress)
-            self.count += 1
-            self.missed += not got
-        if not got:
-            self.retry.add(q)
-            self.queue.append((q, a))
-        self.show_card()
-
-
 # ------------------------------------------------------------------ Quiz
 def deck_files():
     MY_DECKS.mkdir(parents=True, exist_ok=True)
@@ -823,151 +664,6 @@ class QuizPage(Page):
             self.advance()
 
 
-# ------------------------------------------------------------------ Speed Reader
-SAMPLE = ("Paste any text here, or open a file. This is a sample so you can try it. The words will flash one at a "
-          "time in the same spot, so your eyes don't have to move along the line. Press Space to pause. Press the "
-          "left arrow to go back a sentence whenever you lose the thread. Start slow, around 250 words a minute, "
-          "and speed up once it feels easy. For hard material, read normally: being able to look back matters "
-          "more than speed.")
-
-
-class ReaderPage(Page):
-    HELP = ("Speed Reader\n\n1. Paste text into the box or press Open a file (.txt or .md).\n"
-            "2. Set the speed. 250 is a comfortable start.\n3. Press Start reading.\n\n"
-            "While reading: Space pauses, Left goes back a sentence, Right skips ahead, Up/Down change speed, "
-            "Esc stops.\n\nUse it for light reading. On hard material you understand less when you can't glance "
-            "back, so read those normally.")
-    HINT = "Paste text or open a file, then press Start reading."
-
-    def __init__(self, parent, app):
-        super().__init__(parent, app)
-        self.wpm = tk.IntVar(value=250)
-        self.job = None
-        self.home()
-
-    def home(self, text=None):
-        self.stop()
-        self.clear()
-        self.title("Speed Reader", "Words flash one at a time in the same spot. Good for light reading.")
-        self.steps(["Paste text below, or open a .txt or .md file.",
-                    "Pick a speed (250 is comfortable to start).",
-                    "Press Start reading. Space pauses, Left goes back a sentence, Esc stops."])
-        self.box = tk.Text(self.body, font=(FONT, 12), wrap="word", relief="solid", bd=1, height=9, padx=8, pady=6)
-        self.box.pack(fill="both", expand=True)
-        self.box.insert("1.0", text or SAMPLE)
-        r = self.row(pady=10)
-        self.button(r, "Open a file…", self.open_file, primary=False).pack(side="left")
-        self.button(r, "Clear", lambda: self.box.delete("1.0", "end"), primary=False).pack(side="left", padx=6)
-        tk.Label(r, text="   Words a minute", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
-        tk.Scale(r, from_=100, to=900, resolution=25, orient="horizontal", variable=self.wpm, length=220, bg=BG,
-                 highlightthickness=0).pack(side="left", padx=6)
-        self.start_b = self.button(r, "Start reading  ▶", self.start)
-        self.start_b.pack(side="right")
-
-    def hidden(self):
-        if hasattr(self, "canvas") and self.canvas.winfo_exists():
-            self.home(self.source)
-
-    def open_file(self):
-        p = filedialog.askopenfilename(filetypes=[("Text", "*.txt *.md"), ("All files", "*")])
-        if p:
-            self.box.delete("1.0", "end")
-            self.box.insert("1.0", Path(p).read_text(encoding="utf-8", errors="replace"))
-
-    def start(self):
-        self.source = self.box.get("1.0", "end")
-        self.ws = reader.words(self.source)
-        if not self.ws:
-            self.app.say("There's no text to read yet.")
-            return
-        self.starts = reader.sentence_starts(self.ws)
-        self.clear()
-        self.status = self.text("", 11, DIM)
-        self.canvas = tk.Canvas(self.body, bg=PANEL, highlightthickness=1, highlightbackground=LINE, height=220)
-        self.canvas.pack(fill="x", pady=10)
-        r = self.row()
-        self.pause_btn = self.button(r, "Pause  (Space)", self.toggle)
-        self.pause_btn.pack(side="left")
-        self.button(r, "◀ Back a sentence", lambda: self.jump(-1), primary=False).pack(side="left", padx=6)
-        self.button(r, "Ahead ▶", lambda: self.jump(1), primary=False).pack(side="left")
-        self.button(r, "Stop  (Esc)", lambda: self.home(self.source), primary=False).pack(side="right")
-        for k, fn in (("<space>", lambda e: self.toggle()), ("<Left>", lambda e: self.jump(-1)),
-                      ("<Right>", lambda e: self.jump(1)), ("<Up>", lambda e: self.speed(25)),
-                      ("<Down>", lambda e: self.speed(-25)), ("<Escape>", lambda e: self.home(self.source))):
-            self.app.bind(k, fn)
-        self.i, self.paused = 0, False
-        self.app.say("Space pauses. Left goes back a sentence. Up and Down change the speed. Esc stops.")
-        self.job = self.after(600, self.tick)
-
-    def stop(self):
-        if self.job:
-            self.after_cancel(self.job)
-            self.job = None
-        for k in ("<space>", "<Left>", "<Right>", "<Up>", "<Down>", "<Escape>"):
-            self.app.unbind(k)
-
-    def draw(self):
-        c = self.canvas
-        c.delete("all")
-        w = self.ws[self.i]
-        k = reader.focus_index(w)
-        cx, cy = max(c.winfo_width(), 600) // 2, 110
-        font = (FONT, 40)
-        left = c.create_text(0, cy, text=w[:k], font=font, anchor="e", fill=FG)
-        mid = c.create_text(0, cy, text=w[k:k + 1], font=font, anchor="w", fill=BAD)
-        right = c.create_text(0, cy, text=w[k + 1:], font=font, anchor="w", fill=FG)
-        box = c.bbox(mid)
-        mw = (box[2] - box[0]) if box and w[k:k + 1] else 0
-        c.coords(left, cx - mw / 2, cy)
-        c.coords(mid, cx - mw / 2, cy)
-        c.coords(right, cx + mw / 2, cy)
-        c.create_line(cx, cy - 50, cx, cy - 36, fill=DIM, width=2)
-        c.create_line(cx, cy + 36, cx, cy + 50, fill=DIM, width=2)
-        left_min = (len(self.ws) - self.i) / self.wpm.get()
-        self.status.config(text=f"{self.wpm.get()} words a minute   ·   word {self.i + 1} of {len(self.ws)}   ·   "
-                                f"about {left_min:.0f} min left" + ("   ·   PAUSED" if self.paused else ""))
-
-    def tick(self):
-        self.job = None
-        if self.paused:
-            return
-        self.draw()
-        if self.i + 1 < len(self.ws):
-            delay = reader.delay_ms(self.ws[self.i], self.wpm.get())
-            self.i += 1
-            self.job = self.after(delay, self.tick)
-        else:
-            self.paused = True
-            self.pause_btn.config(text="Read again")
-            self.app.say("Done. Press Read again, or Stop to go back to the text.")
-
-    def toggle(self):
-        if self.paused and self.i + 1 >= len(self.ws):
-            self.i = 0
-        self.paused = not self.paused
-        if self.job:
-            self.after_cancel(self.job)
-            self.job = None
-        self.pause_btn.config(text="Resume  (Space)" if self.paused else "Pause  (Space)")
-        if self.paused:
-            self.i = max(0, self.i - 1)
-            self.draw()
-        else:
-            self.tick()
-
-    def jump(self, step):
-        cur = max(s for s in self.starts if s <= max(0, self.i - 1))
-        n = self.starts.index(cur) + step
-        self.i = self.starts[min(max(n, 0), len(self.starts) - 1)]
-        if self.paused:
-            self.draw()
-
-    def speed(self, d):
-        self.wpm.set(min(900, max(100, self.wpm.get() + d)))
-        if self.paused:
-            self.draw()
-
-
 # ------------------------------------------------------------------ Typing
 class TypingPage(Page):
     HELP = ("Typing: learn Colemak\n\nColemak is a keyboard layout that puts the most used letters under your "
@@ -1081,11 +777,11 @@ def tutorial(app):
                  "tutorial walks through every tool. At each step you do one real thing. It takes about five "
                  "minutes.",
          "do": "read this, then click Next. The Tutorial button runs it again any time."},
-        {"title": "Five tools, one idea", "page": "home", "target": lambda: pg("home").grid,
+        {"title": "Three tools, one idea", "page": "home", "target": lambda: pg("home").grid,
          "text": "Most of a nonfiction book is not what you need, and reading it once is a weak way to keep what "
                  "is. Multi-Pass Reading finds the parts that matter and pulls them back out of your head before "
-                 "you close the book. Flashcards and Quiz keep single facts, spaced over days. The Speed Reader is "
-                 "for light reading. Typing is a bonus: learn a faster keyboard layout.",
+                 "you close the book. Quiz tests you on the method, unit by unit. Typing is a bonus: learn a "
+                 "faster keyboard layout.",
          "do": "click Next."},
         {"title": "Multi-Pass: add something to read", "page": "multipass", "target": lambda: pg("multipass").bottom,
          "text": "Multi-Pass Reading takes a nonfiction text through short timed passes, each with one job: aim, "
@@ -1114,18 +810,6 @@ def tutorial(app):
                  "of your next one. 'Stop and go back' keeps what you typed and logs nothing.",
          "do": "click Stop and go back for now. You'll do a real reading after the tutorial.",
          "check": lambda _: not in_reading()},
-        {"title": "Flashcards", "page": "cards", "target": lambda: first(pg("cards").review_btns),
-         "text": "For facts you want to keep, like a name, a date or a formula. A card file is plain text, one "
-                 "'question :: answer' per line. Only the cards that are due show up.",
-         "do": "click Review on the first card file.",
-         "check": lambda _: alive(getattr(pg("cards"), "ans", None))},
-        {"title": "Answer in your head first", "target": lambda: pg("cards").r,
-         "text": "Say the answer to yourself, then press Space to see it. Then be honest: 1 if you missed it, 2 if "
-                 "you had it. A card you know comes back in 1, 2, 4, 8, 16, then 32 days. One you miss comes back "
-                 "today and again tomorrow.",
-         "do": "press Space, then 1 or 2.",
-         "start": lambda: getattr(pg("cards"), "count", 0),
-         "check": lambda n: getattr(pg("cards"), "count", 0) > n},
         {"title": "Quiz", "page": "quiz", "target": lambda: first(pg("quiz").start_btns),
          "text": "Multiple choice on a book, with the reason after every answer. At the end you can drill just the "
                  "ones you missed. The Multi-Pass decks follow the workbook, one deck per unit.",
@@ -1134,12 +818,6 @@ def tutorial(app):
          "text": "The options are shuffled every time, so you can't learn the positions.",
          "do": "click an answer (or press its number), then Check answer.",
          "check": lambda _: getattr(pg("quiz"), "answered", False)},
-        {"title": "Speed Reader", "page": "reader", "target": lambda: pg("reader").start_b,
-         "text": "Words flash one at a time in the same spot. It feels fast, but you can't glance back, and on hard "
-                 "text that costs you understanding. So use it for light reading only. Left arrow jumps back a "
-                 "sentence and Space pauses.",
-         "do": "click Start reading, watch a few words, then press Esc.",
-         "check": lambda _: alive(getattr(pg("reader"), "canvas", None))},
         {"title": "Typing: Colemak", "page": "typing", "target": lambda: first(pg("typing").start_btns),
          "text": "Colemak is a keyboard layout that keeps your most used letters under your fingers. You learn it "
                  "here without changing any settings: each key you press is read as its Colemak letter.",
@@ -1158,9 +836,7 @@ def main(first="home"):
     app = App("Learning Kit", "Read a book. Remember it.", ACCENT, ABOUT, class_name="LearningKit")
     app.add_page("home", "Home", Home)
     app.add_page("multipass", "Multi-Pass Reading", MultiPassPage)
-    app.add_page("cards", "Flashcards", CardsPage)
     app.add_page("quiz", "Quiz", QuizPage)
-    app.add_page("reader", "Speed Reader", ReaderPage)
     app.add_page("typing", "Typing", TypingPage)
     icon = HERE / "icon.png"
     if icon.exists():

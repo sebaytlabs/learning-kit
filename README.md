@@ -4,7 +4,7 @@
 
 **Read nonfiction in a third to a half of your usual time, use it the same day, and still know it a month later.**
 
-Five small tools in one window: Multi-Pass Reading, which takes a book or article through short timed passes and scores the result, plus flashcards, quizzes, a speed reader for light reading, and a typing trainer. Free, offline, no account. Runs on Windows, Mac and Linux.
+Three small tools in one window: Multi-Pass Reading, which takes a book or article through short timed passes and scores the result, plus quizzes and a typing trainer. Free, offline, no account. Runs on Windows, Mac and Linux.
 
 ![Learning Kit: a Multi-Pass reading, pass 4 of 8, with its timer](docs/pass.png)
 
@@ -28,20 +28,17 @@ Re-reading and highlighting *feel* productive, but they rate "low" for learning.
 
 | If you use… | It's good at… | What's missing, and what Learning Kit does instead |
 |---|---|---|
-| **Anki** | Spaced flashcards, very flexible | It starts blank, so you decide what's worth a card and how to read the book. Here **Multi-Pass Reading** produces your questions and answers as you read, and **Flashcards** keep the facts. |
 | **Quizlet** | Making and sharing study sets | It's built around studying a set now. Here the **Quiz** shows *why* after every answer and drills only the ones you missed. Your history stays on your computer. |
 | **Blinkist** and other book-summary apps | The gist of a book in 15 minutes | Reading someone else's summary is re-reading, so little of it sticks. Here a **Gist** reading takes about a sixth of your normal time, and you answer your own questions from memory before you close the book. |
 | **Readwise** and other highlight-review apps | Resurfacing your highlights | Seeing a highlight again is still re-reading. Here you map the book from memory, then check it, and your **scorecard** shows what you actually kept. |
-| **Spreeder** and other speed-reading apps | Pushing your words-per-minute up | Flashing words removes your ability to glance back, so you understand less of hard text. Here the time saving comes from reading less of the book, not from reading faster. The **Speed Reader** is for light reading only, and Left jumps back a sentence. |
+| **Spreeder** and other speed-reading apps | Pushing your words-per-minute up | Flashing words removes your ability to glance back, so you understand less of hard text. Here the time saving comes from reading less of the book, not from reading faster. |
 
 ## The tools
 
 | Tool | What it does |
 |---|---|
 | **Multi-Pass Reading** | Plan a reading from your own reading speed and a chosen depth, do it in timed passes, score it with six checks, and log it toward twenty hours of practice. Your notes go into a Markdown file per text. |
-| **Flashcards** | Spaced review from a plain text file (`question :: answer`). Cards you know come back less often. |
 | **Quiz** | Multiple choice from a JSON deck, with the reason after every answer. Drills the ones you missed. Comes with a deck for each unit of the Multi-Pass workbook. |
-| **Speed Reader** | One word at a time in the same spot. For light reading. |
 | **Typing** | Learn the Colemak keyboard layout on your normal keyboard, with no settings changed. |
 
 ## Download
@@ -72,14 +69,12 @@ python3 learning_kit.py
 The first time, a **tutorial** runs by itself. A ring shows one part of the window at a time, a card beside it says what that part is for, and you do one real thing before moving on:
 1. Add something to read to your queue.
 2. Plan it and start its first pass.
-3. Review a flashcard.
-4. Answer a quiz question.
-5. Try the speed reader.
-6. Type a few letters in Colemak.
+3. Answer a quiz question.
+4. Type a few letters in Colemak.
 
 It takes about five minutes. The **▶ Tutorial** button runs it again any time. **F1** on any page explains that page.
 
-Your data lives in `~/.learning-kit/`: your reading log and notes, card progress and quiz history. Set `LEARNING_KIT_HOME` to keep it somewhere else, such as a synced folder.
+Your data lives in `~/.learning-kit/`: your reading log and notes, and quiz history. Set `LEARNING_KIT_HOME` to keep it somewhere else, such as a synced folder.
 
 ## Multi-Pass Reading, step by step
 
@@ -129,32 +124,16 @@ The method itself isn't written into the code. It's a data file, `methods/multi-
 
 **What we left out:**
 - **Taking in pages at a glance.** The eye sees only a few letters sharply at a time, and no study we found shows meaning taken in from pages without reading them. The scan maps where things are. It doesn't absorb them.
-- **Waiting days between sittings.** An earlier version of this app spread a book over a month. Spacing helps you *keep* a book, so that's what Flashcards and Quiz are for. It isn't needed to *use* one, so a reading now happens in one sitting.
+- **Waiting days between sittings.** An earlier version of this app spread a book over a month. Spacing helps you *keep* a book; it isn't needed to *use* one, so a reading now happens in one sitting.
 - **"Learning styles" and left-brain/right-brain claims.** Well-documented myths (Pashler et al. 2008; Nielsen et al. 2013).
-
-### About speed reading
-
-The speed reader is honest about what it's for. Showing words one at a time feels fast, but it takes away the glances back that reading depends on, so you understand less of hard material. The large review on this concludes that doubling or tripling reading speed without losing comprehension is unlikely (Rayner et al. 2016). Use it for light reading, and press **Left** to jump back a sentence whenever you need it.
-
-### About the flashcard schedule
-
-A card you get right comes back in 2 days, then 4, 8, 16, and every 32 days after that. A card you miss comes back the next day and starts over. Spacing your reviews out matters a lot: students who recalled each answer once in each of three spaced sessions kept 68% a week later, against 26% for three recalls in one session (Rawson et al. 2018, reviewed in Rawson & Dunlosky 2022). The exact schedule matters much less: experiments find growing gaps and equal gaps about the same over the long run (Karpicke & Roediger 2007; Latimier et al. 2021). We use growing gaps because they keep the daily pile small.
 
 ### About Colemak
 
 Colemak is a keyboard layout that puts about three-quarters of your typing on the home row, against about a third on QWERTY, so your fingers travel less. Whether that makes you *faster* is not well established. Most of the case for it is comfort. Expect your speed to drop for several weeks while you learn. The Typing page lets you try it without changing any settings, so you can decide before you commit.
 
-## Make your own decks and cards
+## Make your own decks
 
-Both can be made inside the app: **New card file** and **Add cards** on the Flashcards page, and **New deck** on the Quiz page. Your own files are kept in `~/.learning-kit/my-cards/` and `~/.learning-kit/my-decks/`. The file formats are below if you'd rather write them by hand.
-
-**Cards:** a `.txt` file, one card per line:
-
-```
-What is spaced review? :: Seeing a card again just before you'd forget it
-```
-
-**Quiz deck:** a `.json` file:
+Make one inside the app with **New deck** on the Quiz page. Your own decks are kept in `~/.learning-kit/my-decks/`. The format, if you'd rather write one by hand, is a `.json` file:
 
 ```json
 {"title": "My book", "questions": [
@@ -166,8 +145,8 @@ What is spaced review? :: Seeing a card again just before you'd forget it
 
 ## Screenshots
 
-![Home: five tools.](docs/home.png)
-*Home: five tools.*
+![Home: three tools.](docs/home.png)
+*Home: three tools.*
 
 ![Planning a reading: length, depth, and the budget split between the passes.](docs/plan.png)
 *Planning a reading: length, depth, and the budget split between the passes.*
@@ -205,14 +184,11 @@ These come from the same studio and the same problem: learning a lot with little
 - Duggan, G. B., & Payne, S. J. (2009). Text skimming: the process and effectiveness of foraging through text under time pressure. *Journal of Experimental Psychology: Applied*, 15(3), 228–242.
 - Dunlosky, J., et al. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
 - Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. *Psychological Review*, 100(3), 363–406.
-- Karpicke, J. D., & Roediger, H. L. (2007). Expanding retrieval practice promotes short-term retention, but equally spaced retrieval enhances long-term retention. *JEP: Learning, Memory, and Cognition*, 33(4), 704–719.
 - Kaufman, J. (2013). *The First 20 Hours: How to Learn Anything... Fast!* Portfolio/Penguin.
-- Latimier, A., Peyre, H., & Ramus, F. (2021). A meta-analytic review of the benefit of spacing out retrieval practice episodes on retention. *Educational Psychology Review*, 33, 959–987.
 - Masson, M. E. J. (1982). Cognitive processes in skimming stories. *JEP: Learning, Memory, and Cognition*, 8, 400–417.
 - McConkie, G. W., & Rayner, K. (1975). The span of the effective stimulus during a fixation in reading. *Perception and Psychophysics*, 17, 578–586.
 - Nielsen, J. A., et al. (2013). An evaluation of the left-brain vs. right-brain hypothesis with resting state functional connectivity MRI. *PLoS ONE*, 8(8), e71275.
 - Pashler, H., et al. (2008). Learning styles: concepts and evidence. *Psychological Science in the Public Interest*, 9(3), 105–119.
-- Rawson, K. A., & Dunlosky, J. (2022). Successive relearning: an underexplored but potent technique. *Current Directions in Psychological Science*, 31(4), 362–368.
 - Rayner, K., Schotter, E. R., Masson, M. E. J., Potter, M. C., & Treiman, R. (2016). So much to read, so little time: how do we read, and can speed reading help? *Psychological Science in the Public Interest*, 17(1), 4–34.
 - Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: taking memory tests improves long-term retention. *Psychological Science*, 17(3), 249–255.
 - Rowland, C. A. (2014). The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. *Psychological Bulletin*, 140(6), 1432–1463.
