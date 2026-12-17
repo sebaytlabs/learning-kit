@@ -1,0 +1,93 @@
+{
+ "title": "Multi-Pass · Unit 6. Pass 6: Lock it in, right away",
+ "questions": [
+  {
+   "q": "What is the first step of the lock-in?",
+   "options": [
+    "Close the book",
+    "Reread your hunt notes",
+    "Look up unknown words",
+    "Reread the introduction"
+   ],
+   "answer": 0,
+   "why": "The map and explanation are done from memory; recall exposes your gaps while you can still fix them."
+  },
+  {
+   "q": "What is the first branch on every branch map?",
+   "options": [
+    "The author's main argument and best reason",
+    "The chapter list",
+    "The most surprising fact",
+    "The author's biography"
+   ],
+   "answer": 0,
+   "why": "It is what lets you talk for two minutes."
+  },
+  {
+   "q": "How long do you explain the book aloud?",
+   "options": [
+    "2 minutes",
+    "10 seconds",
+    "15 minutes",
+    "Until you've covered every chapter"
+   ],
+   "answer": 0,
+   "why": "Preparing to explain improved immediate understanding (Fiorella & Mayer 2014). Where you stall, put a question mark."
+  },
+  {
+   "q": "When do you mark each branch sure or unsure?",
+   "options": [
+    "After mapping and explaining, not straight after reading",
+    "Straight after reading",
+    "Before you start",
+    "The next morning"
+   ],
+   "answer": 0,
+   "why": "Judgments made after a short delay, from memory, are more accurate (Thiede et al. 2003)."
+  },
+  {
+   "q": "What is the second-colour pen for?",
+   "options": [
+    "Correcting errors, filling gaps and adding a page anchor to every branch",
+    "Underlining the book",
+    "Drawing the centre oval",
+    "Marking chapters to skip"
+   ],
+   "answer": 0,
+   "why": "Count the errors and gaps: they are your score."
+  },
+  {
+   "q": "On a test five minutes after reading, how did rereading compare with recall?",
+   "options": [
+    "Rereading did as well or better",
+    "Recall won by a wide margin",
+    "Neither helped at all",
+    "Rereading did much worse"
+   ],
+   "answer": 0,
+   "why": "Recall won clearly at two days and a week (Roediger & Karpicke 2006). The immediate payoff of the lock-in is finding and fixing your gaps, not a memory boost by itself."
+  },
+  {
+   "q": "How many words per branch?",
+   "options": [
+    "One to three",
+    "A full sentence",
+    "A paragraph",
+    "Exactly one"
+   ],
+   "answer": 0,
+   "why": "The mind holds about four items at once (Cowan 2001); building your own maps helps learning (Nesbit & Adesope 2006; Schroeder et al. 2018)."
+  },
+  {
+   "q": "Do you have to sleep on it before you can use what you read?",
+   "options": [
+    "No",
+    "Yes, one night",
+    "Yes, two nights",
+    "Only for Mastery"
+   ],
+   "answer": 0,
+   "why": "Sleep strengthens memories for later (Diekelmann & Born 2010); waiting helps you keep it, not use it."
+  }
+ ]
+}

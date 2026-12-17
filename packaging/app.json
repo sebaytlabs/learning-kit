@@ -4,7 +4,17 @@
   "entry": "learning_kit.py",
   "comment": "Read a book. Remember it.",
   "categories": "Education;",
-  "data": ["cards", "decks"],
-  "tests": ["{python} -m unittest discover tests"],
-  "downloads": ["windows", "mac", "linux"]
+  "data": [
+    "cards",
+    "decks",
+    "methods"
+  ],
+  "tests": [
+    "{python} -m unittest discover tests"
+  ],
+  "downloads": [
+    "windows",
+    "mac",
+    "linux"
+  ]
 }

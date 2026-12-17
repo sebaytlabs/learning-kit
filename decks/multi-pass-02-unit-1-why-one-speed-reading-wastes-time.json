@@ -1,0 +1,148 @@
+{
+ "title": "Multi-Pass · Unit 1. Why one-speed reading wastes time",
+ "questions": [
+  {
+   "q": "During each pause of the eyes, how far to the right can you see letters clearly?",
+   "options": [
+    "About 14 to 15 characters",
+    "About 50 characters",
+    "The whole line",
+    "The whole page, with training"
+   ],
+   "answer": 0,
+   "why": "Clear vision covers only a few words per glance (McConkie & Rayner 1975), so this system cuts how much you read instead of trying to read faster."
+  },
+  {
+   "q": "Above roughly what speed does comprehension fall sharply, even in the best readers tested?",
+   "options": [
+    "About 600 words a minute",
+    "About 250 words a minute",
+    "About 1,500 words a minute",
+    "About 25,000 words a minute"
+   ],
+   "answer": 0,
+   "why": "Even the best readers ever tested lose understanding above about 600 words a minute (Carver 1985)."
+  },
+  {
+   "q": "Where does this system's time saving come from?",
+   "options": [
+    "Reading less of the text and making the rest findable",
+    "Training the eyes to move faster",
+    "Reading every word once, quickly",
+    "Skipping the lock-in to save time"
+   ],
+   "answer": 0,
+   "why": "Speed has a ceiling (Rayner et al. 2016; Carver 1985); a reader with a clear purpose spends real reading time only where it matters (Duggan & Payne 2009)."
+  },
+  {
+   "q": "What beats reading something a second time?",
+   "options": [
+    "Pulling it back out of memory and checking it against the text",
+    "Highlighting the key sentences",
+    "Reading it again more slowly",
+    "Copying out the main points"
+   ],
+   "answer": 0,
+   "why": "Retrieval beats rereading, both soon after and much later (Roediger & Karpicke 2006; Dunlosky et al. 2013; Rowland 2014)."
+  },
+  {
+   "q": "Are the passes spread over several days?",
+   "options": [
+    "No; all of them happen in one sitting",
+    "Yes; one pass a day",
+    "Yes; the lock-in waits until the next day",
+    "Only for Mastery"
+   ],
+   "answer": 0,
+   "why": "Nothing in this system makes you wait before you can use what you read; sleep helps you keep it, not use it (Diekelmann & Born 2010)."
+  },
+  {
+   "q": "Which pass has this job: decide what you want, how deep, and how long?",
+   "options": [
+    "0 Aim",
+    "1 Survey",
+    "2 Scan",
+    "3 Question"
+   ],
+   "answer": 0,
+   "why": "Pass 0 Aim, about 3% of a Working budget. Taught in Unit 2. Pass 0: Aim, depth and budget."
+  },
+  {
+   "q": "Which pass has this job: learn what the book is and how it is built; decide to go on or stop?",
+   "options": [
+    "1 Survey",
+    "2 Scan",
+    "3 Question",
+    "4 Hunt"
+   ],
+   "answer": 0,
+   "why": "Pass 1 Survey, about 8% of a Working budget. Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+  },
+  {
+   "q": "Which pass has this job: page through everything once to map where things are?",
+   "options": [
+    "2 Scan",
+    "3 Question",
+    "4 Hunt",
+    "5 Read-through"
+   ],
+   "answer": 0,
+   "why": "Pass 2 Scan, about 10% of a Working budget. Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+  },
+  {
+   "q": "Which pass has this job: pull out key terms; write the questions you want answered?",
+   "options": [
+    "3 Question",
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in"
+   ],
+   "answer": 0,
+   "why": "Pass 3 Question, about 8% of a Working budget. Taught in Unit 4. Pass 3: Key terms and questions."
+  },
+  {
+   "q": "Which pass has this job: find and read closely only what answers your questions; note pages?",
+   "options": [
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim"
+   ],
+   "answer": 0,
+   "why": "Pass 4 Hunt, about 50% of a Working budget. Taught in Unit 5. Pass 4: The Hunt."
+  },
+  {
+   "q": "Which pass has this job: read the important parts start to finish?",
+   "options": [
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim",
+    "1 Survey"
+   ],
+   "answer": 0,
+   "why": "Pass 5 Read-through. Taught in Unit 8. Pass 5: The read-through, for Mastery only."
+  },
+  {
+   "q": "Which pass has this job: book closed: map it, explain it aloud; then check, fix, and anchor pages?",
+   "options": [
+    "6 Lock-in",
+    "0 Aim",
+    "1 Survey",
+    "2 Scan"
+   ],
+   "answer": 0,
+   "why": "Pass 6 Lock-in, about 21% of a Working budget. Taught in Unit 6. Pass 6: Lock it in, right away."
+  },
+  {
+   "q": "Which pass takes the biggest share of a Working budget?",
+   "options": [
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim"
+   ],
+   "answer": 0,
+   "why": "About 50%: the real reading, but only where it matters."
+  }
+ ]
+}

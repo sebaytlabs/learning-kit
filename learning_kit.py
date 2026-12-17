@@ -3,7 +3,7 @@
 
   python3 learning_kit.py
 
-Pages: Home, Book Routine, Flashcards, Quiz, Speed Reader, Typing. Every page opens on a start screen that says
+Pages: Home, Multi-Pass Reading, Flashcards, Quiz, Speed Reader, Typing. Every page opens on a start screen that says
 what it's for and how to use it; nothing starts until you press a button. Press F1 on any page for help.
 """
 import datetime as dt
@@ -18,16 +18,16 @@ from tkinter import filedialog, messagebox
 
 import cards
 import colemak
+import multipass
 import quiz
 import reader
-import routine
 from appkit import BG, DIM, FG, FONT, LINE, PANEL, App, Page, handle_cli, open_path
-from common import DATA, HERE, load_json, save_json
+from common import DATA, HERE, load_json, save_json, slug
 
 ACCENT = "#3b5bdb"
 GOOD, BAD = "#2f9e44", "#e03131"
 MY_CARDS, MY_DECKS = DATA / "my-cards", DATA / "my-decks"
-ABOUT = ("Learning Kit\n\nSmall tools for reading a book and still remembering it a month later.\n"
+ABOUT = ("Learning Kit\n\nSmall tools for reading nonfiction fast and still remembering it.\n"
          "Free and open source (MIT), by Sebayt Labs.\n\nYour books, notes, cards and scores are kept in:\n"
          f"{DATA}")
 
@@ -35,17 +35,17 @@ ABOUT = ("Learning Kit\n\nSmall tools for reading a book and still remembering i
 # ------------------------------------------------------------------ Home
 class Home(Page):
     HELP = "Pick a tool on the left, or press Open on one of the cards here. Each tool explains itself when it opens."
-    HINT = "Start with Book Routine if you have a book to read."
+    HINT = "Start with Multi-Pass Reading if you have something to read."
 
     def __init__(self, parent, app):
         super().__init__(parent, app)
         self.title("Read a book. Remember it.",
-                   "Five small tools that work together. Start with the Book Routine; it uses the others' ideas.")
+                   "Five small tools. Start with Multi-Pass Reading; Flashcards and Quiz keep what you read.")
         grid = self.grid = tk.Frame(self.body, bg=BG)
         grid.pack(fill="both", expand=True)
         tools = [
-            ("routine", "Book Routine", "A non-fiction book in three short sittings and two quick checks. "
-                                        "One step at a time, with a timer. Your answers are saved."),
+            ("multipass", "Multi-Pass Reading", "Nonfiction in a third to a half of your usual time: timed "
+                                                "passes, then a scorecard."),
             ("cards", "Flashcards", "Facts you want to keep. Cards you know come back less often; "
                                     "cards you miss come back tomorrow."),
             ("quiz", "Quiz", "Multiple-choice questions on a book, with the reason after every answer."),
@@ -64,170 +64,447 @@ class Home(Page):
         grid.columnconfigure(1, weight=1)
 
 
-# ------------------------------------------------------------------ Book Routine
-class RoutinePage(Page):
-    HELP = ("Book Routine\n\n1. Type a book's title at the bottom and press Add book.\n"
-            "2. It's due today. Press Start next to it.\n"
-            "3. Each step shows what to do and a timer. Type your answers in the box, then press Next step.\n"
-            "4. When the sitting ends, the next one is booked for you (tomorrow, 2 days later, a week, a month).\n\n"
-            "Your answers are saved as a Markdown file per book. Use 'Open my notes' to see them.")
-    HINT = "Add a book at the bottom, then press Start."
+# ------------------------------------------------------------------ Multi-Pass
+class MultiPassPage(Page):
+    HELP = ("Multi-Pass Reading\n\n1. Set your normal reading speed once (the workbook's Unit 0 measures it).\n"
+            "2. Add what you plan to read to the queue, then press Start next to it.\n"
+            "3. Give its length and pick a depth. The budget is your normal time ÷ 2 (Mastery), ÷ 3 (Working) or "
+            "÷ 6 (Gist), split between the passes.\n"
+            "4. Do the passes one at a time, each with a timer. Type as you go: it goes into the text's notes file.\n"
+            "5. Score it with the six checks. The page tells you what to change, and your scores set the depth of "
+            "your next reading.\n\n"
+            "If a pass runs over, the time comes out of the hunt, never the lock-in. Every reading is logged toward "
+            "twenty hours of practice, with checkpoints at 5, 10 and 20 hours.")
+    HINT = "Add something to read at the bottom, then press Start."
 
     def __init__(self, parent, app):
         super().__init__(parent, app)
-        self.books = load_json(routine.BOOKS, {})
         self.job = None
+        self.bottom = None
+        self.m = multipass.load_method()
+        self.profile = multipass.load_profile()
+        self.queue = multipass.load_queue()
+        self.log = multipass.load_log()
         self.home()
 
     def hidden(self):
-        pass  # a sitting keeps its timer while you look at another page
+        pass  # a reading keeps its timer while you look at another page
 
     def stop_timer(self):
         if self.job:
             self.after_cancel(self.job)
             self.job = None
 
-    def home(self):
-        self.stop_timer()
-        self.clear()
-        self.title("Book Routine", "Get a non-fiction book into your head in about an hour, spread over a month.")
-        self.steps(["Add a book you want to learn from (bottom of this page).",
-                    "Do today's sitting: one step at a time, each with a timer. Type your answers as you go.",
-                    "Come back when the next sitting is due. This page shows what's due.",
-                    "After two short checks (a week and a month later), the book is done."])
-        due = routine.due_books(self.books)
-        self.start_btns = []
-        self.text("Due today", 14, bold=True)
-        if not due:
-            self.text("Nothing due today." + ("" if self.books else " Add your first book below."), 11, DIM)
-        for t in due:
-            r = self.card()
-            stage = routine.STAGES[self.books[t]["stage"]]
-            mins = sum(m for _, m, _ in stage[2])
-            tk.Label(r, text=t, bg=PANEL, fg=FG, font=(FONT, 12, "bold")).pack(side="left", padx=14, pady=10)
-            tk.Label(r, text=f"{stage[0]}  ·  about {mins} min", bg=PANEL, fg=DIM, font=(FONT, 11)).pack(side="left")
-            b = self.button(r, "Start", lambda t=t: self.run(t))
-            b.pack(side="right", padx=10, pady=6)
-            self.start_btns.append((t, b))
-        later = sorted((b["due"], t) for t, b in self.books.items() if "due" in b and t not in due)
-        if later:
-            self.text("Coming up", 12, bold=True, pady=(12, 2))
-            for d, t in later[:6]:
-                self.text(f"{dt.date.fromisoformat(d):%a %b %d}    {t}  ·  {routine.STAGES[self.books[t]['stage']][0]}",
-                          11, DIM, pady=0)
-        done = sorted(t for t, b in self.books.items() if "done" in b)
-        if done:
-            self.text(f"Finished: {', '.join(done)}", 11, GOOD, pady=(10, 0))
-        bottom = tk.Frame(self, bg=BG)
-        bottom.pack(side="bottom", fill="x", padx=28, pady=16)
-        tk.Label(bottom, text="Book title", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
-        self.entry = tk.Entry(bottom, font=(FONT, 12), relief="solid", bd=1)
-        self.entry.pack(side="left", fill="x", expand=True, padx=8, ipady=5)
-        self.entry.bind("<Return>", lambda e: self.add())
-        self.button(bottom, "Add book", self.add).pack(side="left")
-        self.button(bottom, "Open my notes", lambda: (routine.NOTES.mkdir(parents=True, exist_ok=True),
-                                                       open_path(routine.NOTES)), primary=False).pack(side="left", padx=8)
-        self.bottom = bottom
-
     def clear(self):
         super().clear()
-        if getattr(self, "bottom", None):
+        if self.bottom:
             self.bottom.destroy()
             self.bottom = None
 
-    def add(self):
+    # ---- home: progress, queue, recent readings
+    def home(self):
+        self.stop_timer()
+        self.unbind_keys()
+        self.clear()
+        self.start_btns = []
+        m = self.m
+        if not m:
+            self.title("Multi-Pass Reading", "The method file is missing, so there's nothing to run.")
+            self.text("Looked for:\n" + "\n".join(f"  {p}" for p in multipass.method_paths()), 11, DIM)
+            return
+        self.title("Multi-Pass Reading", m["about"])
+        if not self.log:  # after the first reading the page needs the room; F1 still shows how it works
+            self.steps(["Add what you plan to read (bottom of this page), then press Start next to it.",
+                        "Give its length and pick a depth: the budget comes from your own reading speed.",
+                        "Do the passes one at a time, each with a timer. Type as you go.",
+                        "Score it with the six checks. Your scores set the depth of your next reading."])
+        h = multipass.hours(self.log)
+        st = multipass.stage(m, h)
+        rec, why = multipass.recommend(m, self.log)
+        self.text(f"Practice: {h:.1f} of {m['practice_hours']} hours  ·  Stage {st['stage']}: {st['read'].lower()}",
+                  12, bold=True, pady=(0, 2))
+        self.text(f"Next reading: {rec}. {why}", 11, DIM, pady=(0, 2))
+        ch = multipass.last_change(self.log)
+        if ch:
+            self.text(f"The one thing you said you'd change: {ch[0]}", 11, self.app.accent, pady=(0, 2))
+        r = self.row(pady=(4, 8))
+        wpm = self.profile.get("wpm")
+        tk.Label(r, text=f"Your normal reading speed: {wpm} words a minute" if wpm else
+                 "Set your normal reading speed first (the workbook's Unit 0 measures it).",
+                 bg=BG, fg=FG if wpm else BAD, font=(FONT, 11)).pack(side="left")
+        self.button(r, "Change" if wpm else "Set it", self.set_speed, primary=not wpm).pack(side="left", padx=8)
+        if self.queue:
+            self.text("Up next", 13, bold=True, pady=(4, 2))
+        shown = 2
+        for item in self.queue[:shown]:
+            c = self.card(pady=3)
+            tk.Label(c, text=item["title"], bg=PANEL, fg=FG, font=(FONT, 12, "bold")).pack(side="left", padx=14,
+                                                                                           pady=8)
+            b = self.button(c, "Start", lambda t=item["title"]: self.plan(t))
+            b.pack(side="right", padx=(4, 10), pady=5)
+            self.start_btns.append((item["title"], b))
+            self.button(c, "Remove", lambda t=item["title"]: self.unqueue(t), primary=False).pack(side="right")
+        if len(self.queue) > shown:
+            self.text(f"…and {len(self.queue) - shown} more in the queue.", 10, DIM)
+        if not self.queue:
+            self.text("Your queue is empty. Keep ten things in it, so a session never starts with choosing.", 11,
+                      DIM)
+        if self.log:
+            self.text("Recent", 12, bold=True, pady=(8, 2))
+            for e in self.log[-2:][::-1]:
+                mark = "on target" if e.get("on_target") else "missed a target"
+                self.text(f"{e['date']}   {e['title']}  ·  {e['depth']}  ·  {multipass.hm(e['used'])} of "
+                          f"{multipass.hm(e['budget'])}  ·  {mark}", 10, GOOD if e.get("on_target") else DIM,
+                          pady=0)
+        bottom = self.bottom = tk.Frame(self, bg=BG)
+        bottom.pack(side="bottom", fill="x", padx=28, pady=14, before=self.body)  # always gets its room
+        tk.Label(bottom, text="Title", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        self.entry = tk.Entry(bottom, font=(FONT, 12), relief="solid", bd=1)
+        self.entry.pack(side="left", fill="x", expand=True, padx=8, ipady=5)
+        self.entry.bind("<Return>", lambda e: self.enqueue())
+        self.button(bottom, "Add to queue", self.enqueue).pack(side="left")
+        self.button(bottom, "Practice log", self.open_log, primary=False).pack(side="left", padx=(8, 0))
+        self.button(bottom, "Notes", lambda: (multipass.NOTES.mkdir(parents=True, exist_ok=True),
+                                              open_path(multipass.NOTES)), primary=False).pack(side="left", padx=8)
+
+    def set_speed(self):
+        v = tk.simpledialog.askinteger(
+            "Your reading speed", "Your normal reading speed, in words a minute.\n\nThe workbook's Unit 0 measures "
+            "it: words in the article ÷ minutes it took.", parent=self, minvalue=50, maxvalue=1500,
+            initialvalue=self.profile.get("wpm", 250))
+        if v:
+            self.profile["wpm"] = v
+            save_json(multipass.PROFILE, self.profile)
+            self.home()
+
+    def enqueue(self):
         t = self.entry.get().strip()
         if not t:
-            self.app.say("Type a book title first.")
+            self.app.say("Type a title first.")
             return
-        if t in self.books:
-            messagebox.showinfo("Book Routine", f"'{t}' is already on your list.")
+        if any(i["title"] == t for i in self.queue):
+            self.app.say(f"'{t}' is already in your queue.")
             return
-        routine.add_book(self.books, t)
-        save_json(routine.BOOKS, self.books)
-        self.app.say(f"Added '{t}'. Its first sitting is due today.")
+        self.queue.append({"title": t, "added": dt.date.today().isoformat()})
+        save_json(multipass.QUEUE, self.queue)
+        self.app.say(f"Added '{t}'.")
         self.home()
 
-    def run(self, title):
-        self.book, self.step = title, 0
-        self.stage = routine.STAGES[self.books[title]["stage"]]
-        self.notes = []
-        self.show_step()
+    def unqueue(self, t):
+        self.queue = [i for i in self.queue if i["title"] != t]
+        save_json(multipass.QUEUE, self.queue)
+        self.home()
 
-    def show_step(self):
+    def open_log(self):
+        multipass.write_csv(self.log)
+        open_path(multipass.CSV)
+
+    # ---- plan: length, depth, aim -> budget and pass times
+    def plan(self, title):
+        if not self.profile.get("wpm"):
+            self.set_speed()
+            if not self.profile.get("wpm"):
+                return
+        m = self.m
+        self.clear()
+        self.title(f"Plan: {title}", "Set the length and the depth. The budget is your normal reading time divided "
+                                     "by the depth's number.")
+        rec, why = multipass.recommend(m, self.log)
+        v = self.v = {"title": tk.StringVar(value=title), "pages": tk.StringVar(), "wpp": tk.StringVar(
+            value=str(self.profile.get("wpp", m["words_per_page"]))), "words": tk.StringVar(),
+            "depth": tk.StringVar(value=rec), "aim": tk.StringVar(), "reset": tk.BooleanVar(value=True),
+            "checkpoint": tk.BooleanVar(value=bool(multipass.checkpoint_due(m, self.log)))}
+
+        def field(r, label, var, width):
+            tk.Label(r, text=label, bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+            e = tk.Entry(r, textvariable=var, width=width, font=(FONT, 12), relief="solid", bd=1)
+            e.pack(side="left", padx=(6, 14), ipady=3)
+            return e
+        r = self.row()
+        first = field(r, "Pages", v["pages"], 6)
+        field(r, "× words a page", v["wpp"], 6)
+        field(r, "or total words (an article)", v["words"], 8)
+        r = self.row()
+        tk.Label(r, text="Depth", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left", padx=(0, 6))
+        for d in m["depths"]:
+            tk.Radiobutton(r, text=f"{d['name']} (÷ {d['divisor']})" + ("  recommended" if d["name"] == rec else ""),
+                           variable=v["depth"], value=d["name"], bg=BG, fg=FG, selectcolor=PANEL,
+                           activebackground=BG, font=(FONT, 11)).pack(side="left", padx=4)
+        self.text(why, 10, DIM, pady=(0, 4))
+        r = self.row()
+        field(r, "Aim", v["aim"], 60)
+        self.text("One sentence that ends \"...so that I can ___.\"", 10, DIM, pady=(0, 4))
+        r = self.row(pady=2)
+        tk.Checkbutton(r, text="Include the optional 2-minute reset", variable=v["reset"], bg=BG, fg=FG,
+                       selectcolor=PANEL, activebackground=BG, font=(FONT, 11)).pack(side="left")
+        tk.Checkbutton(r, text="This is a checkpoint reading", variable=v["checkpoint"], bg=BG, fg=FG,
+                       selectcolor=PANEL, activebackground=BG, font=(FONT, 11)).pack(side="left", padx=14)
+        self.preview = self.text("", 11, pady=(8, 4))
+        r = self.row(pady=10)
+        self.button(r, "Back", self.home, primary=False).pack(side="left")
+        self.go = self.button(r, "Start pass 0  →", self.begin)
+        self.go.pack(side="right")
+        for var in v.values():
+            var.trace_add("write", lambda *a: self.update_plan())
+        self.update_plan()
+        first.focus_set()
+
+    def words(self):
+        try:
+            w = int(self.v["words"].get().replace(",", "") or 0)
+            if w > 0:
+                return w
+            return int(self.v["pages"].get()) * int(self.v["wpp"].get())
+        except ValueError:
+            return 0
+
+    def update_plan(self):
+        w, wpm, d = self.words(), self.profile["wpm"], self.v["depth"].get()
+        if w <= 0:
+            self.preview.config(text="Enter the pages (and words a page), or the total words.", fg=DIM)
+            self.go.config(state="disabled")
+            return
+        steps = multipass.plan(self.m, w, wpm, d, self.v["reset"].get())
+        budget = multipass.budget_minutes(self.m, w, wpm, d)
+        lines = [f"Normal reading: {multipass.hm(multipass.normal_minutes(w, wpm))}  ·  {d} budget: "
+                 f"{multipass.hm(budget)}", ""]
+        lines += [f"{p['label']:<14}{multipass.fmt(s):>7}" + ("   (on top of the budget)" if p.get("optional") else "")
+                  for p, s in steps]
+        self.preview.config(text="\n".join(lines), fg=FG, font=("Monospace", 11))
+        self.go.config(state="normal")
+
+    # ---- the passes
+    def begin(self):
+        v = self.v
+        self.r = {"title": v["title"].get().strip() or "Untitled", "words": self.words(), "depth": v["depth"].get(),
+                  "aim": v["aim"].get().strip(), "checkpoint": v["checkpoint"].get()}
+        if v["wpp"].get().isdigit():
+            self.profile["wpp"] = int(v["wpp"].get())
+            save_json(multipass.PROFILE, self.profile)
+        self.r["budget"] = multipass.budget_minutes(self.m, self.r["words"], self.profile["wpm"], self.r["depth"])
+        self.steps_ = multipass.plan(self.m, self.r["words"], self.profile["wpm"], self.r["depth"], v["reset"].get())
+        self.secs = [s for _, s in self.steps_]
+        self.used, self.notes, self.i = [], [], 0
+        if self.r["aim"]:
+            self.notes.append(f"**Aim** ({self.r['depth']}, budget {multipass.hm(self.r['budget'])})\n\n"
+                              f"{self.r['aim']}")
+        self.show_pass()
+
+    def show_pass(self):
         self.stop_timer()
         self.clear()
-        name, steps = self.stage[0], self.stage[2]
-        step, minutes, what = steps[self.step]
-        self.text(f"{self.book}  ·  {name}  ·  step {self.step + 1} of {len(steps)}", 11, DIM)
+        p, n = self.steps_[self.i][0], len(self.steps_)
+        spent = sum(self.used)
+        self.text(f"{self.r['title']}  ·  {self.r['depth']}  ·  pass {self.i + 1} of {n}  ·  "
+                  f"{multipass.fmt(spent)} used of {multipass.hm(self.r['budget'])}", 11, DIM)
         bar = tk.Frame(self.body, bg=LINE, height=6)
-        bar.pack(fill="x", pady=(0, 12))
-        tk.Frame(bar, bg=self.app.accent, height=6).place(relwidth=(self.step + 1) / len(steps), relheight=1)
+        bar.pack(fill="x", pady=(0, 10))
+        tk.Frame(bar, bg=self.app.accent, height=6).place(relwidth=(self.i + 1) / n, relheight=1)
         top = tk.Frame(self.body, bg=BG)
         top.pack(fill="x")
         left = tk.Frame(top, bg=BG)
         left.pack(side="left", fill="x", expand=True)
-        tk.Label(left, text=step, bg=BG, fg=FG, font=(FONT, 22, "bold"), anchor="w").pack(fill="x")
-        tk.Label(left, text=what, bg=BG, fg=FG, font=(FONT, 13), anchor="w", justify="left",
-                 wraplength=600).pack(fill="x", pady=6)
+        tk.Label(left, text=f"Pass {p['label']}" if p["num"] else p["label"], bg=BG, fg=FG,
+                 font=(FONT, 22, "bold"), anchor="w").pack(fill="x")
+        tk.Label(left, text=p["job"], bg=BG, fg=DIM, font=(FONT, 12), anchor="w", justify="left",
+                 wraplength=620).pack(fill="x", pady=(0, 4))
+        for s in p["how"]:
+            tk.Label(left, text="•  " + s, bg=BG, fg=FG, font=(FONT, 12), anchor="w", justify="left",
+                     wraplength=620).pack(fill="x", pady=1)
+        tk.Label(left, text=f"Taught in the workbook: {self.m['units'][str(p['unit'])]}", bg=BG, fg=DIM,
+                 font=(FONT, 10), anchor="w").pack(fill="x", pady=(4, 0))
         self.clock = tk.Label(top, bg=BG, fg=FG, font=(FONT, 30, "bold"))
-        self.clock.pack(side="right", padx=10)
-        self.text("Your notes for this step (saved when you press Next):", 10, DIM, pady=(10, 2))
-        self.box = tk.Text(self.body, font=(FONT, 12), wrap="word", relief="solid", bd=1, height=8, padx=8, pady=6)
+        self.clock.pack(side="right", anchor="n", padx=10)
+        self.text("Your notes for this pass (saved when you move on):", 10, DIM, pady=(8, 2))
+        self.box = tk.Text(self.body, font=(FONT, 12), wrap="word", relief="solid", bd=1, height=5, padx=8, pady=6)
         self.box.pack(fill="both", expand=True)
         self.box.focus_set()
-        r = self.row(pady=12)
-        self.button(r, "Stop and go back", self.stop_sitting, primary=False).pack(side="left")
-        self.step_row = r
-        last = self.step + 1 == len(steps)
-        self.button(r, "Finish this sitting" if last else "Next step  →", self.next_step).pack(side="right")
-        self.left = minutes * 60
-        self.app.say(f"Timer: {minutes} min for this step. It beeps at zero and keeps counting; that's fine.")
+        r = self.step_row = self.row(pady=10)
+        self.button(r, "Stop and go back", self.stop_reading, primary=False).pack(side="left")
+        last = self.i + 1 == n
+        self.button(r, "Finish and score  →" if last else "Next pass  →", self.next_pass).pack(side="right")
+        if p.get("optional"):
+            self.button(r, "Skip it", lambda: self.next_pass(skipped=True), primary=False).pack(side="right",
+                                                                                               padx=8)
+        self.started, self.beeped = time.monotonic(), False
+        self.app.say(f"{multipass.fmt(self.secs[self.i])} for this pass. It beeps at zero and keeps counting.")
         self.tick()
 
     def tick(self):
-        m, s = divmod(abs(self.left), 60)
-        self.clock.config(text=f"{'+' if self.left < 0 else ''}{m:02d}:{s:02d}", fg=BAD if self.left < 0 else FG)
-        if self.left == 0:
+        left = self.secs[self.i] - (time.monotonic() - self.started)
+        self.clock.config(text=("+" if left < 0 else "") + multipass.fmt(abs(left)), fg=BAD if left < 0 else FG)
+        if -1 < left <= 0 and not getattr(self, "beeped", False):
             self.bell()
-        self.left -= 1
-        self.job = self.after(1000, self.tick)
+            self.beeped = True
+        self.job = self.after(250, self.tick)
 
-    def stop_sitting(self):
-        """Leave a sitting halfway. What you wrote so far is kept in the book's notes; the sitting stays due."""
+    def keep_note(self):
         text = self.box.get("1.0", "end").strip()
         if text:
-            self.notes.append(f"**{self.stage[2][self.step][0]}**\n\n{text}")
+            self.notes.append(f"**{self.steps_[self.i][0]['label']}**\n\n{text}")
+
+    def next_pass(self, skipped=False):
+        self.stop_timer()
+        self.beeped = False
+        self.keep_note()
+        self.used.append(0 if skipped else time.monotonic() - self.started)
+        self.i += 1
+        if self.i < len(self.steps_):
+            self.secs, owed = multipass.rebalance(self.m, self.steps_, self.used)  # always from the original plan
+            self.show_pass()
+            cut = sum(s for _, s in self.steps_) - sum(self.secs)
+            if cut > 0 and self.steps_[self.i][0]["name"] == self.m["overrun_from"]:
+                self.app.say(f"An earlier pass ran over, so the hunt is {multipass.fmt(cut)} shorter. "
+                             f"The lock-in keeps its full time.")
+            return
+        self.score_form()
+
+    def stop_reading(self):
+        """Leave a reading halfway: what you typed is kept in the text's notes; nothing is logged."""
+        self.keep_note()
         if self.notes:
-            routine.append_note(self.book, self.stage[0] + " (stopped early)", "\n\n".join(self.notes))
-            self.app.say("Your answers so far are saved in the book's notes. The sitting is still due.")
+            multipass.append_note(self.r["title"], "Stopped early", "\n\n".join(self.notes))
+            self.app.say("What you typed is saved in the text's notes. Nothing was logged.")
         self.home()
 
-    def next_step(self):
-        text = self.box.get("1.0", "end").strip()
-        if text:
-            self.notes.append(f"**{self.stage[2][self.step][0]}**\n\n{text}")
-        self.step += 1
-        if self.step < len(self.stage[2]):
-            self.show_step()
-            return
-        self.stop_timer()
-        path = routine.append_note(self.book, self.stage[0], "\n\n".join(self.notes)) if self.notes else None
-        nxt = routine.finish_stage(self.books, self.book)
-        save_json(routine.BOOKS, self.books)
+    # ---- scorecard
+    def score_form(self):
         self.clear()
-        self.title("Sitting done." if nxt else "Book done.")
-        if nxt:
-            day = dt.date.fromisoformat(self.books[self.book]["due"])
-            self.text(f"Next: {nxt}, on {day:%A %B %d}. It will show under Due today.", 13)
-            self.text("Now take five quiet minutes away from the screen. It helps the reading stick.", 12, DIM)
-        else:
-            self.text("Every question answered from memory and checked twice over a month.", 13)
-        r = self.row(pady=16)
-        self.button(r, "Back to my books", self.home).pack(side="left")
-        if path:
-            self.button(r, "Open my notes for this book", lambda: open_path(path), primary=False).pack(side="left",
-                                                                                                    padx=8)
+        optional = {k for k, (p, _) in enumerate(self.steps_) if p.get("optional")}
+        used_min = sum(u for k, u in enumerate(self.used) if k not in optional) / 60
+        self.r["used"] = used_min
+        self.app.say("Score each check against the text. Leave a box empty if you didn't measure it.")
+        self.title("Score it", f"Time used: {multipass.hm(used_min)} of a {multipass.hm(self.r['budget'])} budget. "
+                               f"Score against the text, not by how it felt.")
+        f = self.f = {"explained": tk.StringVar(value=""), "q_right": tk.StringVar(), "q_total": tk.StringVar(),
+                      "errors": tk.StringVar(), "gaps": tk.StringVar(), "seconds": tk.StringVar(),
+                      "cp_caught": tk.StringVar(), "cp_of": tk.StringVar()}
+
+        def entry(r, var, width=5):
+            tk.Entry(r, textvariable=var, width=width, font=(FONT, 12), relief="solid", bd=1).pack(
+                side="left", padx=6, ipady=3)
+        rows = {row["key"]: row for row in self.m["scorecard"]}
+        r = self.row()
+        tk.Label(r, text=rows["explained"]["check"] + "?", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        for val, lab in (("yes", "Yes"), ("no", "No")):
+            tk.Radiobutton(r, text=lab, variable=f["explained"], value=val, bg=BG, fg=FG, selectcolor=PANEL,
+                           activebackground=BG, font=(FONT, 11)).pack(side="left", padx=6)
+        r = self.row()
+        tk.Label(r, text=rows["questions"]["check"] + ":  right", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        entry(r, f["q_right"])
+        tk.Label(r, text="of", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        entry(r, f["q_total"])
+        for key in ("errors", "gaps"):
+            r = self.row()
+            tk.Label(r, text=rows[key]["check"], bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+            entry(r, f[key])
+        r = self.row()
+        tk.Label(r, text=rows["seconds"]["check"], bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        entry(r, f["seconds"], 6)
+        self.pulls, self.pull_start = [], None
+        self.pull_btn = self.button(r, "Time a pull", self.pull, primary=False)
+        self.pull_btn.pack(side="left", padx=6)
+        self.pull_info = tk.Label(r, text="", bg=BG, fg=DIM, font=(FONT, 10))
+        self.pull_info.pack(side="left")
+        if self.r["checkpoint"]:
+            r = self.row()
+            tk.Label(r, text="Checkpoint: main points of the independent summary your map caught", bg=BG, fg=FG,
+                     font=(FONT, 11)).pack(side="left")
+            entry(r, f["cp_caught"])
+            tk.Label(r, text="of", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+            entry(r, f["cp_of"])
+        self.text("Leave a box empty if you didn't measure it; it then counts as not met.", 10, DIM, pady=(6, 0))
+        r = self.row(pady=12)
+        self.button(r, "Score it  →", self.results).pack(side="right")
+
+    def pull(self):
+        """Stopwatch for 'pull an exact sentence': press to start, press again with your finger on the sentence."""
+        if self.pull_start is None:
+            self.pull_start = time.monotonic()
+            self.pull_btn.config(text="Found it")
+            self.pull_info.config(text=f"pull {len(self.pulls) + 1} of 3: find the sentence…")
+            return
+        self.pulls.append(time.monotonic() - self.pull_start)
+        self.pull_start = None
+        avg = sum(self.pulls) / len(self.pulls)
+        self.f["seconds"].set(f"{avg:.0f}")
+        done = len(self.pulls) >= 3
+        self.pull_btn.config(text="Again" if done else "Time a pull")
+        self.pull_info.config(text=", ".join(f"{s:.0f}" for s in self.pulls) + f" s  ·  average {avg:.0f}")
+        if done:
+            self.pulls = self.pulls[-2:]
+
+    def results(self):
+        f = self.f
+
+        def num(k, kind=int):
+            try:
+                return kind(f[k].get().strip())
+            except ValueError:
+                return None
+        ex = f["explained"].get()
+        res = {"used": self.r["used"], "budget": self.r["budget"], "explained": {"yes": True, "no": False}.get(ex),
+               "q_right": num("q_right"), "q_total": num("q_total"), "errors": num("errors"), "gaps": num("gaps"),
+               "seconds": num("seconds", float)}
+        if res["q_total"] is None or res["q_right"] is None:
+            res["q_total"] = res["q_right"] = None
+        checks = multipass.score(self.m, res, multipass.last_gaps(self.log))
+        h = multipass.hours(self.log)
+        entry = {"date": dt.date.today().isoformat(), "title": self.r["title"], "words": self.r["words"],
+                 "depth": self.r["depth"], "aim": self.r["aim"], "stage": multipass.stage(self.m, h)["stage"],
+                 **{k: res[k] for k in ("budget", "used", "explained", "q_right", "q_total", "errors", "gaps",
+                                        "seconds")},
+                 "checks": {row["key"]: met for row, met in checks}, "on_target": multipass.on_target(checks)}
+        if self.r["checkpoint"] and num("cp_of"):
+            entry["checkpoint"] = {"at": multipass.next_checkpoint(self.m, self.log), "caught": num("cp_caught") or 0,
+                                   "of": num("cp_of")}
+        self.log.append(entry)
+        multipass.save_log(self.log)
+        self.queue = [i for i in self.queue if i["title"] != self.r["title"]]
+        save_json(multipass.QUEUE, self.queue)
+        lines = [f"{'met' if met else 'MISSED' if met is False else 'not measured'}: {row['check']} "
+                 f"(target {row['target']})" for row, met in checks]
+        self.note_path = multipass.append_note(self.r["title"], f"{self.r['depth']} reading",
+                                               "\n\n".join(self.notes + ["**Scorecard**\n\n" + "\n".join(
+                                                   f"- {line}" for line in lines)]))
+        self.entry_ = entry
+        self.show_results(checks)
+
+    def show_results(self, checks):
+        self.clear()
+        ok = multipass.on_target(checks)
+        self.app.say("Saved to your practice log.")
+        self.title("On target." if ok else "Not on target yet.",
+                   "Every check met." if ok else "Change one thing next time. Only one, so you can tell what worked.")
+        for row, met in checks:
+            mark, color = {True: ("✓", GOOD), False: ("✗", BAD), None: ("–", DIM)}[met]
+            self.text(f"{mark}  {row['check']}  (target: {row['target']})", 11, color, pady=0)
+        faults = multipass.faults_for(self.m, checks)
+        if faults:
+            self.text("Fault finder", 12, bold=True, pady=(10, 2))
+            for flt in faults[:3]:
+                self.text(f"{flt['symptom']}. Likely cause: {flt['cause'][0].lower()}{flt['cause'][1:]}. "
+                          f"Next time: {flt['change'][0].lower()}{flt['change'][1:]}.", 10, pady=(0, 3))
+        r = self.row(pady=(10, 2))
+        tk.Label(r, text="The one thing I'll change next time", bg=BG, fg=FG, font=(FONT, 11)).pack(side="left")
+        self.change = tk.StringVar(value=faults[0]["change"] if faults else "")
+        tk.Entry(r, textvariable=self.change, font=(FONT, 12), relief="solid", bd=1).pack(
+            side="left", fill="x", expand=True, padx=8, ipady=3)
+        rec, why = multipass.recommend(self.m, self.log)
+        self.text(f"Next reading: {rec}. {why}", 11, DIM, pady=(6, 0))
+        self.text("Now use it within the day: tell someone what it argues, or write five lines on how you'll apply "
+                  "it.", 11, pady=(4, 0))
+        r = self.row(pady=12)
+        self.button(r, "Save and go back", self.save_change).pack(side="left")
+        self.button(r, "Open the notes", lambda: open_path(self.note_path), primary=False).pack(side="left", padx=8)
+
+    def save_change(self):
+        self.entry_["change"] = self.change.get().strip()
+        multipass.save_log(self.log)
+        self.home()
+
+    def unbind_keys(self):
+        pass
 
 
 # ------------------------------------------------------------------ Flashcards
@@ -285,7 +562,7 @@ class CardsPage(Page):
         name = tk.simpledialog.askstring("New card file", "What are these cards about?", parent=self)
         if not name:
             return
-        f = MY_CARDS / (routine.slug(name) + ".txt")
+        f = MY_CARDS / (slug(name) + ".txt")
         if not f.exists():
             f.write_text(f"# {name}\n# One card per line:  question :: answer\n", encoding="utf-8")
         self.adder(f)
@@ -414,12 +691,16 @@ class QuizPage(Page):
                     "At the end, drill just the ones you missed."])
         hist = load_json(quiz.HISTORY, {})
         self.start_btns = []
+        seen = set()
         for f in deck_files():
             try:
                 title, qs = quiz.load_deck(f)
             except (ValueError, OSError) as e:
                 self.text(f"{f.name}: can't read it ({e})", 11, BAD)
                 continue
+            if title in seen:  # a bundled deck you also have your own copy of: yours wins
+                continue
+            seen.add(title)
             h = hist.get(title, {})
             last = h.get("last")
             r = self.card()
@@ -445,7 +726,7 @@ class QuizPage(Page):
         name = tk.simpledialog.askstring("New deck", "Which book is this deck for?", parent=self)
         if not name:
             return
-        f = MY_DECKS / (routine.slug(name) + ".json")
+        f = MY_DECKS / (slug(name) + ".json")
         if not f.exists():
             d = json.loads(json.dumps(DECK_TEMPLATE))
             d["title"] = name
@@ -793,37 +1074,46 @@ def alive(w):
 def tutorial(app):
     pg = app.page
     first = lambda xs: xs[0][1] if xs and isinstance(xs[0], tuple) else (xs[0] if xs else None)
-    in_sitting = lambda: alive(getattr(pg("routine"), "clock", None))
+    in_reading = lambda: alive(getattr(pg("multipass"), "clock", None))
     return [
         {"title": "Welcome to Learning Kit", "target": lambda: app.tour_button,
-         "text": "Learning Kit is for reading a non-fiction book and still remembering it a month later. This "
+         "text": "Learning Kit is for reading nonfiction fast and still remembering it. This "
                  "tutorial walks through every tool. At each step you do one real thing. It takes about five "
                  "minutes.",
          "do": "read this, then click Next. The Tutorial button runs it again any time."},
         {"title": "Five tools, one idea", "page": "home", "target": lambda: pg("home").grid,
-         "text": "Remembering comes from pulling an idea back out of your head, spaced over days. Reading it again "
-                 "doesn't do it. The Book Routine does that for a whole book. Flashcards and Quiz do it for single "
-                 "facts. The Speed Reader is for light reading. Typing is a bonus: learn a faster keyboard layout.",
+         "text": "Most of a nonfiction book is not what you need, and reading it once is a weak way to keep what "
+                 "is. Multi-Pass Reading finds the parts that matter and pulls them back out of your head before "
+                 "you close the book. Flashcards and Quiz keep single facts, spaced over days. The Speed Reader is "
+                 "for light reading. Typing is a bonus: learn a faster keyboard layout.",
          "do": "click Next."},
-        {"title": "Book Routine: add a book", "page": "routine", "target": lambda: pg("routine").bottom,
-         "text": "Start with a non-fiction book you actually want to learn from. The routine spreads it over five "
-                 "short sessions: day 1, day 2, day 4, then checks after a week and a month.",
-         "do": "type the title of a book you're reading (or any title to practice), then click Add book.",
-         "start": lambda: len(pg("routine").books), "check": lambda n: len(pg("routine").books) > n},
-        {"title": "Start today's sitting", "page": "routine",
-         "target": lambda: (pg("routine").start_btns or [(None, None)])[-1][1],
-         "text": "A new book's first sitting is due today. It takes about 20 minutes, one step at a time.",
-         "do": "click Start next to your book.", "check": lambda _: in_sitting()},
-        {"title": "One step at a time", "target": lambda: pg("routine").box,
-         "text": "The top says what to do and the clock gives you a time limit, so you don't slide into reading the "
-                 "whole book. Type your answers in this box. They go into a notes file for the book.",
-         "do": "type one line, for example why you're reading this book.",
-         "check": lambda _: in_sitting() and pg("routine").box.get("1.0", "end").strip() != ""},
-        {"title": "Next step, or stop for now", "target": lambda: pg("routine").step_row,
-         "text": "'Next step' saves your answer and moves on. When the sitting is done, the next one is booked for "
-                 "you. 'Stop and go back' keeps what you wrote, and the sitting stays due today.",
-         "do": "click Stop and go back for now. You'll do the real sitting after the tutorial.",
-         "check": lambda _: not in_sitting()},
+        {"title": "Multi-Pass: add something to read", "page": "multipass", "target": lambda: pg("multipass").bottom,
+         "text": "Multi-Pass Reading takes a nonfiction text through short timed passes, each with one job: aim, "
+                 "survey, scan, question, hunt, and lock it in. It starts with a queue of what you plan to read.",
+         "do": "type the title of something you want to read (or any title to practise), then click Add to queue.",
+         "start": lambda: len(pg("multipass").queue), "check": lambda n: len(pg("multipass").queue) > n},
+        {"title": "Plan it", "page": "multipass",
+         "target": lambda: (pg("multipass").start_btns or [(None, None)])[-1][1],
+         "text": "Each reading starts with a plan. If the app doesn't know your normal reading speed yet, it asks "
+                 "once; the workbook's Unit 0 measures it.",
+         "do": "click Start next to it.", "check": lambda _: alive(getattr(pg("multipass"), "go", None))},
+        {"title": "Length and depth", "target": lambda: getattr(pg("multipass"), "preview", None),
+         "text": "Give the pages, or the words for an article, and pick a depth. The budget is your normal reading "
+                 "time ÷ 2 for Mastery, ÷ 3 for Working, ÷ 6 for Gist, and this shows how it splits between the "
+                 "passes. The recommended depth comes from your own scores.",
+         "do": "type a page count, look at the pass times, then click Start pass 0.",
+         "check": lambda _: in_reading()},
+        {"title": "One pass at a time", "target": lambda: pg("multipass").box,
+         "text": "The top says what this pass is for and how to do it; the clock gives it a limit, so you don't slide "
+                 "into reading every word. What you type goes into a notes file for the text.",
+         "do": "type one line, for example your aim.",
+         "check": lambda _: in_reading() and pg("multipass").box.get("1.0", "end").strip() != ""},
+        {"title": "Next pass, or stop for now", "target": lambda: pg("multipass").step_row,
+         "text": "'Next pass' saves your note and moves on. If a pass runs over, the time comes out of the hunt, "
+                 "never the lock-in. At the end you score the reading with six checks, and the scores set the depth "
+                 "of your next one. 'Stop and go back' keeps what you typed and logs nothing.",
+         "do": "click Stop and go back for now. You'll do a real reading after the tutorial.",
+         "check": lambda _: not in_reading()},
         {"title": "Flashcards", "page": "cards", "target": lambda: first(pg("cards").review_btns),
          "text": "For facts you want to keep, like a name, a date or a formula. A card file is plain text, one "
                  "'question :: answer' per line. Only the cards that are due show up.",
@@ -838,7 +1128,7 @@ def tutorial(app):
          "check": lambda n: getattr(pg("cards"), "count", 0) > n},
         {"title": "Quiz", "page": "quiz", "target": lambda: first(pg("quiz").start_btns),
          "text": "Multiple choice on a book, with the reason after every answer. At the end you can drill just the "
-                 "ones you missed. The deck here quizzes you on why the Book Routine works the way it does.",
+                 "ones you missed. The Multi-Pass decks follow the workbook, one deck per unit.",
          "do": "click Start.", "check": lambda _: alive(getattr(pg("quiz"), "choices", None))},
         {"title": "Pick, check, read why", "target": lambda: pg("quiz").choices,
          "text": "The options are shuffled every time, so you can't learn the positions.",
@@ -857,10 +1147,9 @@ def tutorial(app):
         {"title": "Just type", "target": lambda: pg("typing").line,
          "text": "Blue is the next letter. Red means a wrong key. The keyboard picture shows where each letter is.",
          "do": "type five letters.", "check": lambda _: getattr(pg("typing"), "S", {}).get("total", 0) >= 5},
-        {"title": "You're ready", "page": "routine", "target": lambda: app.tour_button,
-         "text": "Your book is waiting under Due today. Do its first sitting now or later today, and come back "
-                 "when the page says the next one is due. That's the whole habit.\n\nF1 on any page shows help "
-                 "for that page.",
+        {"title": "You're ready", "page": "multipass", "target": lambda: app.tour_button,
+         "text": "Your text is waiting in the queue. Read it now or later today; every reading you score counts "
+                 "toward twenty hours of practice.\n\nF1 on any page shows help for that page.",
          "do": "click Done."},
     ]
 
@@ -868,7 +1157,7 @@ def tutorial(app):
 def main(first="home"):
     app = App("Learning Kit", "Read a book. Remember it.", ACCENT, ABOUT, class_name="LearningKit")
     app.add_page("home", "Home", Home)
-    app.add_page("routine", "Book Routine", RoutinePage)
+    app.add_page("multipass", "Multi-Pass Reading", MultiPassPage)
     app.add_page("cards", "Flashcards", CardsPage)
     app.add_page("quiz", "Quiz", QuizPage)
     app.add_page("reader", "Speed Reader", ReaderPage)
@@ -876,7 +1165,7 @@ def main(first="home"):
     icon = HERE / "icon.png"
     if icon.exists():
         app.iconphoto(True, tk.PhotoImage(file=str(icon)))
-    app.set_tutorial(lambda: tutorial(app), DATA / "settings.json")
+    app.set_tutorial(lambda: tutorial(app), DATA / "settings.json", version=2)
     app.run(first)
 
 

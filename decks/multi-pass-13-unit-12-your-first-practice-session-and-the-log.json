@@ -1,0 +1,148 @@
+{
+ "title": "Multi-Pass · Unit 12. Your first practice session, and the log",
+ "questions": [
+  {
+   "q": "Comparing several sources: what comes first?",
+   "options": [
+    "One aim that every source is measured against",
+    "Read the longest source in full",
+    "Pick the source you trust most",
+    "Count the pages"
+   ],
+   "answer": 0,
+   "why": "Then survey every source before reading any closely, and drop the ones that don't serve your aim."
+  },
+  {
+   "q": "What are facts reported by every independent source?",
+   "options": [
+    "Your solid ground",
+    "Probably copied, so ignore them",
+    "The least important points",
+    "Opinions"
+   ],
+   "answer": 0,
+   "why": "A claim is trusted when independent sources confirm it."
+  },
+  {
+   "q": "Where sources disagree, what do you look for?",
+   "options": [
+    "What each depends on: different evidence, emphasis or values",
+    "Which is the newest",
+    "Which is the longest",
+    "Which author is most famous"
+   ],
+   "answer": 0,
+   "why": "Then form your own view and say how sure you are."
+  },
+  {
+   "q": "What did Adler and Van Doren call reading several books on one question?",
+   "options": [
+    "Syntopical reading",
+    "Speed reading",
+    "Inspectional reading",
+    "Close reading"
+   ],
+   "answer": 0,
+   "why": "The highest level in their scheme (Adler & Van Doren 1972)."
+  },
+  {
+   "q": "In the Titanic exercise, what is the key to a well-supported view?",
+   "options": [
+    "Accounts A and B explain why the ship sank; C explains why so many died",
+    "Account A is right and the others are wrong",
+    "All three say the same thing",
+    "The rivets alone explain the deaths"
+   ],
+   "answer": 0,
+   "why": "The accounts answer different questions; none disputes the others' facts (Lord 1955; McCarty & Foecke 2008; British Wreck Commissioner 1912)."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"One sentence ending \"so that I can\". Choose a depth. Budget: your normal time ÷ 2 (Mastery), ÷ 3 (Working) or ÷ 6 (Gist). Timer on. Settle.\"",
+   "options": [
+    "0 Aim",
+    "1 Survey",
+    "2 Scan",
+    "3 Question"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 2. Pass 0: Aim, depth and budget."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Covers, contents, introduction, ending. Go on or stop. One-sentence summary.\"",
+   "options": [
+    "1 Survey",
+    "2 Scan",
+    "3 Question",
+    "Reset"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Every page, a second or two each. Stars, dashes, page numbers.\"",
+   "options": [
+    "2 Scan",
+    "3 Question",
+    "Reset",
+    "4 Hunt"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 3. Passes 1 and 2: Survey and Scan."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Key terms. Q1 is always the main argument and best reason; one question per starred chapter.\"",
+   "options": [
+    "3 Question",
+    "Reset",
+    "4 Hunt",
+    "5 Read-through"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 4. Pass 3: Key terms and questions."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Optional, two minutes.\"",
+   "options": [
+    "Reset",
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 5. Pass 4: The Hunt."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Sweep, dip (two pages at most), note the answer with page and T, M or B.\"",
+   "options": [
+    "4 Hunt",
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 5. Pass 4: The Hunt."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Starred chapters start to finish; never stall.\"",
+   "options": [
+    "5 Read-through",
+    "6 Lock-in",
+    "0 Aim",
+    "1 Survey"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 8. Pass 5: The read-through, for Mastery only."
+  },
+  {
+   "q": "The whole system on one page. Which pass is this? \"Book closed: map, explain aloud 2 minutes, mark sure or unsure. Then check, fix, anchor every branch, and score.\"",
+   "options": [
+    "6 Lock-in",
+    "0 Aim",
+    "1 Survey",
+    "2 Scan"
+   ],
+   "answer": 0,
+   "why": "Taught in Unit 6. Pass 6: Lock it in, right away."
+  }
+ ]
+}

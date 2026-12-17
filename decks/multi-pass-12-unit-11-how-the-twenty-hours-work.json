@@ -1,0 +1,126 @@
+{
+ "title": "Multi-Pass · Unit 11. How the twenty hours work",
+ "questions": [
+  {
+   "q": "At which depth does every practice stage start?",
+   "options": [
+    "Mastery: half your normal time",
+    "Working: a third",
+    "Gist: a sixth",
+    "Whatever fits your schedule"
+   ],
+   "answer": 0,
+   "why": "Half is the tested ratio (Duggan & Payne 2009); speed comes from your results, not a target time."
+  },
+  {
+   "q": "When do you drop from Mastery to Working?",
+   "options": [
+    "After 2 readings in a row that meet every scorecard target",
+    "After the first reading",
+    "After 10 hours of practice",
+    "Whenever you feel ready"
+   ],
+   "answer": 0,
+   "why": "You only go faster when the evidence says your understanding holds."
+  },
+  {
+   "q": "A Working reading misses its targets. What next?",
+   "options": [
+    "Go back to Mastery for the next one",
+    "Drop to Gist",
+    "Stop practising for a week",
+    "Ignore it"
+   ],
+   "answer": 0,
+   "why": "Your scores set your speed."
+  },
+  {
+   "q": "At which practice hours are the checkpoints?",
+   "options": [
+    "5, 10 and 20",
+    "1, 2 and 3",
+    "10, 20 and 30",
+    "Only at the end"
+   ],
+   "answer": 0,
+   "why": "At each, compare your map with an independent summary: a review, a study guide or chapter summaries."
+  },
+  {
+   "q": "What do you test against at a checkpoint?",
+   "options": [
+    "An independent summary of the book: a published review, a study guide or chapter summaries",
+    "Your own feeling of how well it went",
+    "The book's back cover",
+    "Your previous map"
+   ],
+   "answer": 0,
+   "why": "Count how many of its main points your map caught."
+  },
+  {
+   "q": "What is the twenty-hour figure?",
+   "options": [
+    "Kaufman's rule of thumb, not a research finding",
+    "A proven threshold",
+    "The time to read 20 books",
+    "A law of learning"
+   ],
+   "answer": 0,
+   "why": "Gains are fastest early in practice (Newell & Rosenbloom 1981; Heathcote et al. 2000); practice explains only part of the differences between people (Macnamara et al. 2014)."
+  },
+  {
+   "q": "How do you keep a book for months?",
+   "options": [
+    "Redraw its map from memory a few days later and check it",
+    "Reread it every week",
+    "Sleep on it before using it",
+    "Nothing works"
+   ],
+   "answer": 0,
+   "why": "Spaced recall is one of the two best-supported ways to keep material (Dunlosky et al. 2013; Rowland 2014): upkeep, not a waiting period."
+  },
+  {
+   "q": "Early on, what matters more: many readings or perfecting one?",
+   "options": [
+    "Many readings",
+    "Perfecting one",
+    "Neither",
+    "Only the checkpoints"
+   ],
+   "answer": 0,
+   "why": "The scorecard tells you what to fix (Kaufman 2013)."
+  },
+  {
+   "q": "Practice stage A (hours 1 to 5): what do you read?",
+   "options": [
+    "Articles, reports, single chapters (2,000 to 10,000 words)",
+    "Short books and long reports (80 to 150 pages)",
+    "Full books (150 to 300 pages)",
+    "Novels and poetry"
+   ],
+   "answer": 0,
+   "why": "Session: Two to four texts in a 30 to 45 minute block. Move up when: two sessions in a row meet every scorecard target."
+  },
+  {
+   "q": "Practice stage B (hours 6 to 10): what do you read?",
+   "options": [
+    "Short books and long reports (80 to 150 pages)",
+    "Full books (150 to 300 pages)",
+    "Novels and poetry",
+    "Articles, reports, single chapters (2,000 to 10,000 words)"
+   ],
+   "answer": 0,
+   "why": "Session: One text per session. Move up when: two books in a row within budget and on target."
+  },
+  {
+   "q": "Practice stage C (hours 11 to 20): what do you read?",
+   "options": [
+    "Full books (150 to 300 pages)",
+    "Novels and poetry",
+    "Articles, reports, single chapters (2,000 to 10,000 words)",
+    "Short books and long reports (80 to 150 pages)"
+   ],
+   "answer": 0,
+   "why": "Session: One book over one or more sessions; one Gist book a week; one three-source comparison. Move up when: this is the goal level; keep going."
+  }
+ ]
+}

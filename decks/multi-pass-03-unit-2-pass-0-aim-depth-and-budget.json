@@ -1,0 +1,115 @@
+{
+ "title": "Multi-Pass · Unit 2. Pass 0: Aim, depth and budget",
+ "questions": [
+  {
+   "q": "How does a strong aim end?",
+   "options": [
+    "\"...so that I can ___.\"",
+    "\"...because I should.\"",
+    "\"...by Friday.\"",
+    "\"...in under an hour.\""
+   ],
+   "answer": 0,
+   "why": "The ending turns a vague wish into a target, and purpose changes what the mind keeps (Anderson & Pichert 1978)."
+  },
+  {
+   "q": "Which depth do you use while you are learning, or on a new kind of material?",
+   "options": [
+    "Mastery",
+    "Gist",
+    "Working",
+    "Whichever fits the hour you have"
+   ],
+   "answer": 0,
+   "why": "Half your normal time is the only tested ratio (Duggan & Payne 2009); you go faster only when your scores hold."
+  },
+  {
+   "q": "Which depth is enough to decide whether to read a book, or to hold a short conversation about it?",
+   "options": [
+    "Gist",
+    "Working",
+    "Mastery",
+    "None; you must read it all"
+   ],
+   "answer": 0,
+   "why": "Gist is for deciding and conversation, not for matching a full reading (Rayner et al. 2016; Duggan & Payne 2009)."
+  },
+  {
+   "q": "Which budget ratio is the only one research has tested?",
+   "options": [
+    "Half your normal reading time",
+    "A third of your normal reading time",
+    "A sixth of your normal reading time",
+    "One hour per book"
+   ],
+   "answer": 0,
+   "why": "Skimming the whole text in half the time beat reading half of it on important ideas in one experiment (Duggan & Payne 2009). A third and a sixth are this system's design choices, checked by your own scores."
+  },
+  {
+   "q": "How do you work out your normal reading time for a book?",
+   "options": [
+    "Pages × words per page ÷ your Unit 0 words per minute",
+    "Pages ÷ 4",
+    "Chapters × 30 minutes",
+    "The time the publisher prints on the back"
+   ],
+   "answer": 0,
+   "why": "Count the words in three full lines, divide by 3, multiply by the lines on a full page; leave out notes and the index."
+  },
+  {
+   "q": "What is the smallest budget you give a book?",
+   "options": [
+    "20 minutes",
+    "5 minutes",
+    "1 hour",
+    "There is no minimum"
+   ],
+   "answer": 0,
+   "why": "Each pass has a fixed minimum, so very short budgets leave no time for the hunt or the lock-in."
+  },
+  {
+   "q": "People read a story about a house as a home buyer or as a burglar. What did they remember?",
+   "options": [
+    "Different details: purpose changes what the mind keeps",
+    "The same details either way",
+    "Only the opening and ending",
+    "Nothing until they reread it"
+   ],
+   "answer": 0,
+   "why": "The buyer kept the leaky roof, the burglar the coin collection (Anderson & Pichert 1978)."
+  },
+  {
+   "q": "What is the budget for Gist?",
+   "options": [
+    "Your normal reading time ÷ 6",
+    "Your normal reading time ÷ 3",
+    "Your normal reading time ÷ 2",
+    "Your normal reading time ÷ 4"
+   ],
+   "answer": 0,
+   "why": "What the book argues, how it is organized, its main conclusions, and answers to your three to five most important questions. Enough to decide whether to read it, or to hold a short conversation. It does not rival a full reading."
+  },
+  {
+   "q": "What is the budget for Working?",
+   "options": [
+    "Your normal reading time ÷ 3",
+    "Your normal reading time ÷ 2",
+    "Your normal reading time ÷ 4",
+    "Your normal reading time ÷ 6"
+   ],
+   "answer": 0,
+   "why": "The main idea of every important chapter, detailed answers to your own questions, a map you can talk from, and page anchors that let you pull an exact passage in seconds. Enough to apply it. This is the default."
+  },
+  {
+   "q": "What is the budget for Mastery?",
+   "options": [
+    "Your normal reading time ÷ 2",
+    "Your normal reading time ÷ 4",
+    "Your normal reading time ÷ 6",
+    "Your normal reading time ÷ 3"
+   ],
+   "answer": 0,
+   "why": "Everything in Working, plus the details and reasoning of the parts that matter, read through in full. This is the depth that aims to rival a traditional reading, and half is the only time ratio research has tested."
+  }
+ ]
+}

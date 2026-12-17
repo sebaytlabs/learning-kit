@@ -1,0 +1,192 @@
+{
+ "title": "Multi-Pass · Unit 9. The self-correction kit",
+ "questions": [
+  {
+   "q": "A check misses its target. How many things do you change next time?",
+   "options": [
+    "One",
+    "All of them",
+    "Two or three",
+    "None; just practise more"
+   ],
+   "answer": 0,
+   "why": "If you change several, you won't know which one worked."
+  },
+  {
+   "q": "Why are you scored against the text and not your sense of how it went?",
+   "options": [
+    "Readers judge their own understanding poorly",
+    "Feelings are always too pessimistic",
+    "It is faster",
+    "The text is shorter"
+   ],
+   "answer": 0,
+   "why": "Readers who feel they understood a text are often wrong (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"time used against the budget\"?",
+   "options": [
+    "within the budget",
+    "yes, no long stalls",
+    "80 percent or better",
+    "2 or fewer"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"explained it aloud for 2 minutes without notes\"?",
+   "options": [
+    "yes, no long stalls",
+    "80 percent or better",
+    "2 or fewer",
+    "fewer each time"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"questions answered from memory before checking\"?",
+   "options": [
+    "80 percent or better",
+    "2 or fewer",
+    "fewer each time",
+    "15 or fewer"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"errors fixed at the check (wrong points)\"?",
+   "options": [
+    "2 or fewer",
+    "fewer each time",
+    "15 or fewer",
+    "within the budget"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"gaps fixed at the check (missing main points)\"?",
+   "options": [
+    "fewer each time",
+    "15 or fewer",
+    "within the budget",
+    "yes, no long stalls"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Scorecard: what is the target for \"seconds to pull an exact sentence (average of 3)\"?",
+   "options": [
+    "15 or fewer",
+    "within the budget",
+    "yes, no long stalls",
+    "80 percent or better"
+   ],
+   "answer": 0,
+   "why": "The six checks are scored against the text after every reading, not against how it felt (Thiede et al. 2003)."
+  },
+  {
+   "q": "Fault finder: \"Over budget\". What do you change next time?",
+   "options": [
+    "Time each pass separately; hold the two-page cap; scan at a steady page-turning rhythm",
+    "Use the full Hunt time; add a question for each starred chapter you didn't reach",
+    "Always ask Q1 (main argument and best reason); hunt the introduction and conclusion for it",
+    "Read dip paragraphs at normal speed; write answers in your own words"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: dips ran past two pages, or the scan turned into reading."
+  },
+  {
+   "q": "Fault finder: \"Under budget but a thin map\". What do you change next time?",
+   "options": [
+    "Use the full Hunt time; add a question for each starred chapter you didn't reach",
+    "Always ask Q1 (main argument and best reason); hunt the introduction and conclusion for it",
+    "Read dip paragraphs at normal speed; write answers in your own words",
+    "One question per starred chapter; read every chapter's first and last paragraph in the hunt"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: stopped hunting early."
+  },
+  {
+   "q": "Fault finder: \"Couldn't talk for 2 minutes\". What do you change next time?",
+   "options": [
+    "Always ask Q1 (main argument and best reason); hunt the introduction and conclusion for it",
+    "Read dip paragraphs at normal speed; write answers in your own words",
+    "One question per starred chapter; read every chapter's first and last paragraph in the hunt",
+    "Rebuild questions from the index and chapter titles"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: no main-argument branch; the map holds facts but no argument."
+  },
+  {
+   "q": "Fault finder: \"Many errors at the check\". What do you change next time?",
+   "options": [
+    "Read dip paragraphs at normal speed; write answers in your own words",
+    "One question per starred chapter; read every chapter's first and last paragraph in the hunt",
+    "Rebuild questions from the index and chapter titles",
+    "Page plus T, M or B on every note and every branch"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: dips read too fast; notes copied without understanding."
+  },
+  {
+   "q": "Fault finder: \"Large gaps at the check\". What do you change next time?",
+   "options": [
+    "One question per starred chapter; read every chapter's first and last paragraph in the hunt",
+    "Rebuild questions from the index and chapter titles",
+    "Page plus T, M or B on every note and every branch",
+    "Timer on, aim written, budget visible before you open the book"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: questions didn't cover the aim; chapters wrongly dashed."
+  },
+  {
+   "q": "Fault finder: \"The hunt found nothing\". What do you change next time?",
+   "options": [
+    "Rebuild questions from the index and chapter titles",
+    "Page plus T, M or B on every note and every branch",
+    "Timer on, aim written, budget visible before you open the book",
+    "Mark branches only after mapping and explaining; trust the check, not the feeling"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: questions used your words, not the author's."
+  },
+  {
+   "q": "Fault finder: \"Slow to pull a passage\". What do you change next time?",
+   "options": [
+    "Page plus T, M or B on every note and every branch",
+    "Timer on, aim written, budget visible before you open the book",
+    "Mark branches only after mapping and explaining; trust the check, not the feeling",
+    "Time each pass separately; hold the two-page cap; scan at a steady page-turning rhythm"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: anchors missing or too vague."
+  },
+  {
+   "q": "Fault finder: \"Reading every word again\". What do you change next time?",
+   "options": [
+    "Timer on, aim written, budget visible before you open the book",
+    "Mark branches only after mapping and explaining; trust the check, not the feeling",
+    "Time each pass separately; hold the two-page cap; scan at a steady page-turning rhythm",
+    "Use the full Hunt time; add a question for each starred chapter you didn't reach"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: old habit; no timer running."
+  },
+  {
+   "q": "Fault finder: \"Sure-marked branches turned out wrong\". What do you change next time?",
+   "options": [
+    "Mark branches only after mapping and explaining; trust the check, not the feeling",
+    "Time each pass separately; hold the two-page cap; scan at a steady page-turning rhythm",
+    "Use the full Hunt time; add a question for each starred chapter you didn't reach",
+    "Always ask Q1 (main argument and best reason); hunt the introduction and conclusion for it"
+   ],
+   "answer": 0,
+   "why": "Most likely cause: judging by feel."
+  }
+ ]
+}

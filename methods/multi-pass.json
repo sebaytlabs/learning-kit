@@ -1,0 +1,366 @@
+{
+ "id": "multi-pass",
+ "title": "The Multi-Pass Reading System",
+ "about": "Finish a nonfiction book in a third to a half of your usual reading time, and use it the same day.",
+ "source": "Generated from the same source as the Multi-Pass workbook (system.py). Don't edit by hand.",
+ "units": {
+  "0": "Unit 0. Your starting point",
+  "1": "Unit 1. Why one-speed reading wastes time",
+  "2": "Unit 2. Pass 0: Aim, depth and budget",
+  "3": "Unit 3. Passes 1 and 2: Survey and Scan",
+  "4": "Unit 4. Pass 3: Key terms and questions",
+  "5": "Unit 5. Pass 4: The Hunt",
+  "6": "Unit 6. Pass 6: Lock it in, right away",
+  "7": "Unit 7. Pulling a passage back in seconds",
+  "8": "Unit 8. Pass 5: The read-through, for Mastery only",
+  "9": "Unit 9. The self-correction kit",
+  "10": "Unit 10. Final test, then your first full book",
+  "11": "Unit 11. How the twenty hours work",
+  "12": "Unit 12. Your first practice session, and the log"
+ },
+ "depths": [
+  {
+   "name": "Gist",
+   "divisor": 6,
+   "fraction": "a sixth",
+   "outcome": "What the book argues, how it is organized, its main conclusions, and answers to your three to five most important questions. Enough to decide whether to read it, or to hold a short conversation. It does not rival a full reading."
+  },
+  {
+   "name": "Working",
+   "divisor": 3,
+   "fraction": "a third",
+   "outcome": "The main idea of every important chapter, detailed answers to your own questions, a map you can talk from, and page anchors that let you pull an exact passage in seconds. Enough to apply it. This is the default."
+  },
+  {
+   "name": "Mastery",
+   "divisor": 2,
+   "fraction": "half",
+   "outcome": "Everything in Working, plus the details and reasoning of the parts that matter, read through in full. This is the depth that aims to rival a traditional reading, and half is the only time ratio research has tested."
+  }
+ ],
+ "min_budget_minutes": 20,
+ "book_words": 15000,
+ "words_per_page": 300,
+ "passes": [
+  {
+   "num": "0",
+   "name": "Aim",
+   "label": "0 Aim",
+   "job": "Decide what you want, how deep, and how long",
+   "how": [
+    "Write one sentence that ends \"...so that I can ___.\"",
+    "Phone face down, other tabs closed, timer set. Three slow breaths."
+   ],
+   "unit": 2,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.03
+    },
+    "Working": {
+     "share": 0.03
+    },
+    "Mastery": {
+     "share": 0.02
+    }
+   }
+  },
+  {
+   "num": "1",
+   "name": "Survey",
+   "label": "1 Survey",
+   "job": "Learn what the book is and how it is built; decide to go on or stop",
+   "how": [
+    "Title, subtitle, covers or jacket.",
+    "The contents page: read every chapter title.",
+    "The first page of the introduction and the last two or three pages of the final chapter.",
+    "Decide: does it serve your aim? If not, stop: that is a success. If so, write one sentence on what it is about."
+   ],
+   "unit": 3,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.12
+    },
+    "Working": {
+     "share": 0.08
+    },
+    "Mastery": {
+     "share": 0.05
+    }
+   }
+  },
+  {
+   "num": "2",
+   "name": "Scan",
+   "label": "2 Scan",
+   "job": "Page through everything once to map where things are",
+   "how": [
+    "Every page, a second or two each, at a steady rhythm. Don't read.",
+    "On the contents page: a star by chapters central to your aim, a dash by skippable ones, page numbers of summaries, key diagrams and lists."
+   ],
+   "unit": 3,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.15
+    },
+    "Working": {
+     "share": 0.1
+    },
+    "Mastery": {
+     "share": 0.06
+    }
+   }
+  },
+  {
+   "num": "3",
+   "name": "Question",
+   "label": "3 Question",
+   "job": "Pull out key terms; write the questions you want answered",
+   "how": [
+    "Write 10 to 25 key terms (5 to 10 for an article).",
+    "Question 1, always: What is the author's main argument, and what is the strongest reason they give?",
+    "5 to 10 more questions (3 to 5 for an article) with why, how, what if, so what; at least one per starred chapter."
+   ],
+   "unit": 4,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.1
+    },
+    "Working": {
+     "share": 0.08
+    },
+    "Mastery": {
+     "share": 0.05
+    }
+   }
+  },
+  {
+   "num": "",
+   "name": "Reset",
+   "label": "Reset",
+   "job": "Optional: two minutes away from the page",
+   "how": [
+    "Optional: two minutes away from the page. Stand, stretch, look out of a window."
+   ],
+   "unit": 5,
+   "optional": true,
+   "split": {
+    "Gist": {
+     "minutes": 2.0
+    },
+    "Working": {
+     "minutes": 2.0
+    },
+    "Mastery": {
+     "minutes": 2.0
+    }
+   }
+  },
+  {
+   "num": "4",
+   "name": "Hunt",
+   "label": "4 Hunt",
+   "job": "Find and read closely only what answers your questions; note pages",
+   "how": [
+    "Pick a question; go to the likeliest chapter.",
+    "Sweep down the middle of each page for your key terms. Don't read; recognize.",
+    "Dip: read the paragraph before, the paragraph, and the one after at normal speed. 2 pages in a row at most.",
+    "Note each answer in one line in your own words with its anchor: page plus T for top, M for middle, B for bottom."
+   ],
+   "unit": 5,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.35
+    },
+    "Working": {
+     "share": 0.5
+    },
+    "Mastery": {
+     "share": 0.25
+    }
+   }
+  },
+  {
+   "num": "5",
+   "name": "Read-through",
+   "label": "5 Read-through",
+   "job": "Mastery only: read the important parts start to finish",
+   "how": [
+    "Read your starred chapters start to finish: fast over what you've hunted, slow for new ideas.",
+    "Don't stall: tick the margin and come back after the pass."
+   ],
+   "unit": 8,
+   "optional": false,
+   "split": {
+    "Gist": null,
+    "Working": null,
+    "Mastery": {
+     "share": 0.42
+    }
+   }
+  },
+  {
+   "num": "6",
+   "name": "Lock-in",
+   "label": "6 Lock-in",
+   "job": "Book closed: map it, explain it aloud; then check, fix, and anchor pages",
+   "how": [
+    "Close the book.",
+    "Branch map from memory: aim in the middle, first branch the main argument and best reason, one to three words a branch.",
+    "Explain it aloud for 2 minutes. Question-mark where you stall.",
+    "Mark each branch sure or unsure.",
+    "Open the book: in the second colour fix errors, fill gaps, anchor every branch. Count errors and gaps for the scorecard."
+   ],
+   "unit": 6,
+   "optional": false,
+   "split": {
+    "Gist": {
+     "share": 0.25
+    },
+    "Working": {
+     "share": 0.21
+    },
+    "Mastery": {
+     "share": 0.15
+    }
+   }
+  }
+ ],
+ "overrun_from": "Hunt",
+ "protected": "Lock-in",
+ "q1": "What is the author's main argument, and what is the strongest reason they give?",
+ "scorecard": [
+  {
+   "check": "Time used against the budget",
+   "target": "within the budget",
+   "key": "time",
+   "kind": "within_budget",
+   "fault": "Over budget"
+  },
+  {
+   "check": "Explained it aloud for 2 minutes without notes",
+   "target": "yes, no long stalls",
+   "key": "explained",
+   "kind": "yes",
+   "fault": "Couldn't talk for 2 minutes"
+  },
+  {
+   "check": "Questions answered from memory before checking",
+   "target": "80 percent or better",
+   "key": "questions",
+   "kind": "min_percent",
+   "value": 80,
+   "fault": null
+  },
+  {
+   "check": "Errors fixed at the check (wrong points)",
+   "target": "2 or fewer",
+   "key": "errors",
+   "kind": "max",
+   "value": 2,
+   "fault": "Many errors at the check"
+  },
+  {
+   "check": "Gaps fixed at the check (missing main points)",
+   "target": "fewer each time",
+   "key": "gaps",
+   "kind": "fewer_than_last",
+   "fault": "Large gaps at the check"
+  },
+  {
+   "check": "Seconds to pull an exact sentence (average of 3)",
+   "target": "15 or fewer",
+   "key": "seconds",
+   "kind": "max",
+   "value": 15,
+   "fault": "Slow to pull a passage"
+  }
+ ],
+ "faults": [
+  {
+   "symptom": "Over budget",
+   "cause": "Dips ran past two pages, or the scan turned into reading",
+   "change": "Time each pass separately; hold the two-page cap; scan at a steady page-turning rhythm"
+  },
+  {
+   "symptom": "Under budget but a thin map",
+   "cause": "Stopped hunting early",
+   "change": "Use the full Hunt time; add a question for each starred chapter you didn't reach"
+  },
+  {
+   "symptom": "Couldn't talk for 2 minutes",
+   "cause": "No main-argument branch; the map holds facts but no argument",
+   "change": "Always ask Q1 (main argument and best reason); hunt the introduction and conclusion for it"
+  },
+  {
+   "symptom": "Many errors at the check",
+   "cause": "Dips read too fast; notes copied without understanding",
+   "change": "Read dip paragraphs at normal speed; write answers in your own words"
+  },
+  {
+   "symptom": "Large gaps at the check",
+   "cause": "Questions didn't cover the aim; chapters wrongly dashed",
+   "change": "One question per starred chapter; read every chapter's first and last paragraph in the hunt"
+  },
+  {
+   "symptom": "The hunt found nothing",
+   "cause": "Questions used your words, not the author's",
+   "change": "Rebuild questions from the index and chapter titles"
+  },
+  {
+   "symptom": "Slow to pull a passage",
+   "cause": "Anchors missing or too vague",
+   "change": "Page plus T, M or B on every note and every branch"
+  },
+  {
+   "symptom": "Reading every word again",
+   "cause": "Old habit; no timer running",
+   "change": "Timer on, aim written, budget visible before you open the book"
+  },
+  {
+   "symptom": "Sure-marked branches turned out wrong",
+   "cause": "Judging by feel",
+   "change": "Mark branches only after mapping and explaining; trust the check, not the feeling"
+  }
+ ],
+ "stages": [
+  {
+   "stage": "A",
+   "from_hours": 0,
+   "to_hours": 5,
+   "read": "Articles, reports, single chapters (2,000 to 10,000 words)",
+   "session": "Two to four texts in a 30 to 45 minute block",
+   "move_up": "Two sessions in a row meet every scorecard target"
+  },
+  {
+   "stage": "B",
+   "from_hours": 5,
+   "to_hours": 10,
+   "read": "Short books and long reports (80 to 150 pages)",
+   "session": "One text per session",
+   "move_up": "Two books in a row within budget and on target"
+  },
+  {
+   "stage": "C",
+   "from_hours": 10,
+   "to_hours": 20,
+   "read": "Full books (150 to 300 pages)",
+   "session": "One book over one or more sessions; one Gist book a week; one three-source comparison",
+   "move_up": "This is the goal level; keep going"
+  }
+ ],
+ "practice_hours": 20,
+ "checkpoints": [
+  5,
+  10,
+  20
+ ],
+ "drop_after": 2,
+ "start_depth": "Mastery",
+ "drop_to": "Working",
+ "checkpoint_depth": "Working"
+}

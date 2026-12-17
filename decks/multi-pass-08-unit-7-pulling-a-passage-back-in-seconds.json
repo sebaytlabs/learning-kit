@@ -1,0 +1,38 @@
+{
+ "title": "Multi-Pass · Unit 7. Pulling a passage back in seconds",
+ "questions": [
+  {
+   "q": "To pull a passage, where do you start?",
+   "options": [
+    "The branch on your map, and its anchor",
+    "The index",
+    "The first page of the chapter",
+    "A search of the whole book"
+   ],
+   "answer": 0,
+   "why": "Then open to the page, look at the matching third, sweep for the key term and read the sentence."
+  },
+  {
+   "q": "Your find-the-sentence average is no faster than in Unit 0. What is the usual cause?",
+   "options": [
+    "Anchors too vague: write the page and T, M or B every time",
+    "Reading too slowly",
+    "Not enough sleep",
+    "Too many questions"
+   ],
+   "answer": 0,
+   "why": "An anchor to a chapter only means leafing through the chapter."
+  },
+  {
+   "q": "What is the research verdict on page anchors?",
+   "options": [
+    "Plausible, weakly supported",
+    "Proven",
+    "Rejected",
+    "Untested and unlikely"
+   ],
+   "answer": 0,
+   "why": "People remember where information is kept better than the information (Sparrow et al. 2011), but a related finding failed to replicate (Camerer et al. 2018). You time it yourself."
+  }
+ ]
+}
